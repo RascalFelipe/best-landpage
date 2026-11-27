@@ -80,7 +80,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ac
 .byline>span{width:30px;height:3px;background:var(--ochre);margin-right:9px}
 .byline b{font-weight:720}
 .cover h3{width:min(43%,505px);line-height:0;margin:clamp(8px,1.1vw,20px) 0 clamp(12px,1.5vw,23px);transform:rotate(-1.5deg);transform-origin:35% 55%}
-.title-print{width:100%}
+.cover #book-title{container-type:inline-size;font-family:"Oferta do Dia",Barlow,sans-serif;font-weight:400;color:var(--cream);text-shadow:0 2px 5px #162225}
+.cover #book-title span{display:block;font-size:21cqi;line-height:1.05;white-space:nowrap}
 .location{position:absolute;right:3.5%;bottom:7.2%;padding:6px 11px 7px;font-size:clamp(1rem,1.25vw,1.2rem);font-weight:630;color:#25251f;background:#faf0cd;border:1.5px solid #27241e;box-shadow:2px 2px #443326;transform:rotate(-2deg)}
 .book-pages{width:min(var(--max),100%);margin:0 auto;padding:0 clamp(14px,3.2vw,50px)}
 .chapter{scroll-margin-top:8px;margin:clamp(45px,6.8vw,95px) auto 0}
