@@ -8,7 +8,21 @@
  const copy=hero.querySelector('.hs-copy'),gallery=hero.querySelector('.hs-gallery');
  hero.classList.add('hs-intro-active');scene.hidden=false;copy.inert=true;gallery.inert=true;
  const headline=scene.querySelector('.hs-opening-headline'),dot=scene.querySelector('.hs-opening-dot');
- const runs=Array.from(scene.querySelectorAll('[data-type-at]'),element=>({element,text:element.textContent,start:+element.dataset.typeAt,keyMs:+element.dataset.keyMs||38,eraseAt:+element.dataset.eraseAt||Infinity}));
+ // Each cue waits for the previous one to finish typing (or backspacing).
+ const backspaceMs=85,clearKeyMs=20;
+ let previousEnd=0;
+ const runs=Array.from(headline.querySelectorAll('[data-type-delay]'),element=>{
+  const text=element.textContent,start=previousEnd+Number(element.dataset.typeDelay),keyMs=Number(element.dataset.keyMs)||38;
+  const typedAt=start+(text.length-1)*keyMs;
+  const eraseAt=element.hasAttribute('data-erase-after')?typedAt+Number(element.dataset.eraseAfter):Infinity;
+  previousEnd=Number.isFinite(eraseAt)?eraseAt+(text.length-1)*backspaceMs:typedAt;
+  return {element,text,start,keyMs,typedAt,eraseAt};
+ });
+ const backwards=runs.slice().reverse();
+ const joinBlinkAt=runs.find(run=>Number.isFinite(run.eraseAt))?.typedAt??Infinity;
+ const clearAt=previousEnd+750;
+ const visibleLetters=runs.reduce((sum,run)=>sum+(run.eraseAt===Infinity?run.text.length:0),0);
+ const resolutionAt=clearAt+visibleLetters*clearKeyMs+50;
  runs.forEach(run=>{
   run.element.textContent='';
   run.element.setAttribute('aria-hidden','true');
@@ -26,6 +40,7 @@
  ['calendly',.49,.85,10,.74],['canvas-lms',-1,.72,-8,.66]];
  const tiles=logos.map(([name])=>{const el=document.createElement('img');el.src='/assets/opening/'+name+'.webp';el.alt='';el.className='hs-opening-tile';scene.querySelector('.hs-opening-logos').append(el);return el});
  const clamp=v=>Math.max(0,Math.min(1,v)),ease=x=>x*x*(3-2*x),ramp=(t,s,d)=>ease(clamp((t-s)/d));
+ const blinkOff=elapsed=>elapsed>=0 && elapsed<960 && elapsed%480>=240;
  let clock=0,previous=0,frame=0,done=false;
  function finish(){
   if(done)return;done=true;cancelAnimationFrame(frame);
@@ -36,37 +51,38 @@
   hero.dispatchEvent(new Event('best-intro-complete'));
  }
  function draw(t){
-  let active;
-  if(t<6250){
-   for(const {node,text,start,keyMs,eraseAt} of runs){
-    const count=t>=eraseAt?text.length-Math.floor((t-eraseAt)/85)-1:Math.floor((t-start)/keyMs)+1;
+  const resolutionTime=t-resolutionAt;
+  let active=runs[0].element;
+  if(resolutionTime<0){
+   for(const {element,node,text,start,keyMs,eraseAt} of runs){
+    const count=t>=eraseAt?text.length-Math.floor((t-eraseAt)/backspaceMs)-1:Math.floor((t-start)/keyMs)+1;
     node.data=text.slice(0,Math.max(0,count));
+    if(t>=start)active=element;
    }
-   active=runs[t<990?0:t<1630?1:t<2050?2:t<3770?3:4].element;
-   if(t>=5200){
-    let remaining=Math.floor((t-5200)/20);
-    for(const run of [...runs].reverse()){
+   if(t>=clearAt){
+    let remaining=Math.floor((t-clearAt)/clearKeyMs);
+    for(const run of backwards){
      const length=run.node.data.length;
      run.node.data=run.node.data.slice(0,Math.max(0,length-remaining));
      remaining=Math.max(0,remaining-length);
     }
-    active=[...runs].reverse().find(run=>run.node.data.length)?.element||runs[0].element;
+    active=backwards.find(run=>run.node.data.length)?.element||runs[0].element;
    }
   }else{
    runs.forEach(run=>{run.node.data=''});
-   runs[0].node.data='Não perca mais tempo'.slice(0,Math.max(0,Math.floor((t-6250)/45)+1));
-   runs[1].node.data='Nem alunos.'.slice(0,Math.max(0,Math.floor((t-7300)/55)+1));
-   active=runs[t<7300?0:1].element;
-   headline.classList.add('hs-opening-resolution');
-   headline.setAttribute('aria-label','Não perca mais tempo. Nem alunos.');
+   runs[0].node.data='Não perca mais tempo'.slice(0,Math.floor(resolutionTime/45)+1);
+   runs[1].node.data='Nem alunos.'.slice(0,Math.max(0,Math.floor((resolutionTime-1050)/55)+1));
+   active=runs[resolutionTime<1050?0:1].element;
+   if(!headline.classList.contains('hs-opening-resolution')){
+    headline.classList.add('hs-opening-resolution');
+    headline.setAttribute('aria-label','Não perca mais tempo. Nem alunos.');
+   }
   }
   if(cursor.parentElement!==active)active.append(cursor);
-  const blinking=t>=2320 && t<3280;
-  const finalBlink=t>=7905 && t<8865 && (t-7905)%480>=240;
-  cursor.style.opacity=(blinking && (t-2320)%480>=240) || finalBlink || t>8900?'0':'1';
-  headline.style.opacity=1-ramp(t,8910,460);
+  cursor.style.opacity=blinkOff(t-joinBlinkAt) || blinkOff(resolutionTime-1655) || resolutionTime>2650?'0':'1';
+  headline.style.opacity=1-ramp(resolutionTime,2660,460);
   // A single blend timeline begins only after the replacement message and its hold.
-  const blendTime=Math.max(0,t-9050);
+  const blendTime=Math.max(0,resolutionTime-2800);
   const w=scene.clientWidth,h=scene.clientHeight,mobile=w<=650,collapse=ramp(blendTime,150,850);
   tiles.forEach((el,i)=>{
    const [,x,y,r,s]=logos[i],enter=1,converge=ramp(blendTime,i*55,900);
