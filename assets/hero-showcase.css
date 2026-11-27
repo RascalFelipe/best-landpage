@@ -3,6 +3,8 @@
 .hs-copy::before{content:"";position:absolute;z-index:-1;inset:-35px -18px;background:#1b191a;border-radius:30%;box-shadow:0 0 55px 45px #1b191a;pointer-events:none}
 .hs-copy h1{font-size:clamp(36px,3.5vw,60px);line-height:1.14;letter-spacing:-.045em;margin:0 0 26px;font-weight:600}
 .hs-copy em{font-style:normal;color:#ffbd59}
+.hs-copy .hs-role-teacher{color:#ffbd59}
+.hs-copy .hs-role-admin{color:#ff7373}
 .hs-copy>p{max-width:510px;margin:0 auto;color:#c5bfc0;font-size:20px;line-height:1.65}
 .hs-copy>p .hs-teach{font-size:calc(1em + 2px);font-weight:700;color:#ffbd59}
 .hs-ctas{display:flex;flex-direction:row;justify-content:center;align-items:stretch;gap:14px;margin-top:30px;pointer-events:auto}

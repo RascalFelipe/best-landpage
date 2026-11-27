@@ -1,5 +1,5 @@
 """Compact product moments for the BEST landing hero."""
-from hero_demo import HERO_SUBTITLE
+HERO_SUBTITLE = "A BEST te traz a liberdade para focar no que faz de melhor: ensinar."
 from hero_icons import symbols, icon
 from hero_badges import award_art
 
@@ -62,7 +62,7 @@ def hero_showcase():
       </div>
       <div class="hs-opening-logos" aria-hidden="true"></div><div class="hs-opening-dot" aria-hidden="true"></div><button class="hs-opening-skip" type="button">Pular introdução</button>
     </div>
-    <div class="hs-copy"><h1 id="circuito-title">Hoje você é professor,<br>secretaria e financeiro<br><em>ao mesmo tempo.</em></h1>
+    <div class="hs-copy"><h1 id="circuito-title">Hoje você é <span class="hs-role-teacher">professor</span>,<br><span class="hs-role-admin">secretaria</span> e <span class="hs-role-admin">financeiro</span><br><em>ao mesmo tempo!</em></h1>
     <p>{description}</p><div class="hs-ctas"><button type="button" data-book>Quero usar o sistema</button><button type="button" class="hs-try" data-open-demo aria-haspopup="dialog">Experimentar o sistema</button></div></div>
     <div class="hs-gallery" aria-label="O BEST em ação">
       {gallery}
