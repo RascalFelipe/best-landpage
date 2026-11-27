@@ -53,11 +53,12 @@ def hero_showcase():
     description = HERO_SUBTITLE.replace('ensinar.', '<strong class="hs-teach">ensinar</strong>.')
     return f'''{symbols()}<section class="feature-hero hs-hero" id="aula" aria-labelledby="circuito-title">
     <div class="hs-opening" hidden aria-label="Introdução BEST"><div class="hs-opening-halo"></div>
-      <div class="hs-opening-headline" role="group" aria-label="Várias plataformas. Professor enrolado. Os sinais surgem. Alunos frustrados">
+      <div class="hs-opening-headline" role="group" aria-label="Várias plataformas. Professor enrolado. Os sinais surgem. Alunos frustrados. Mais um aluno desistiu.">
         <span data-type-delay="100">Várias plataformas.</span>
         <span data-type-delay="244">Professor enrolado.</span>
         <span data-type-delay="180">Os sinais surgem.</span>
-        <span><span data-type-delay="146">Alunos </span><span class="hs-joining" data-type-delay="116" data-key-ms="67.5" data-erase-after="980">satisf</span><span class="hs-loss" data-type-delay="130" data-key-ms="85">frustrados</span></span>
+        <span><span data-type-delay="146">Alunos </span><span class="hs-joining" data-type-delay="116" data-key-ms="67.5" data-erase-after="980">satisf</span><span class="hs-loss" data-type-delay="130" data-key-ms="85">frustrados.</span></span>
+        <span><span data-type-delay="350">Mais um aluno </span><span class="hs-joining" data-type-delay="116" data-key-ms="67.5" data-erase-after="980">entr</span><span class="hs-loss" data-type-delay="130" data-key-ms="85">desistiu.</span></span>
       </div>
       <div class="hs-opening-logos" aria-hidden="true"></div><div class="hs-opening-dot" aria-hidden="true"></div><button class="hs-opening-skip" type="button">Pular introdução</button>
     </div>

@@ -19,7 +19,7 @@
   return {element,text,start,keyMs,typedAt,eraseAt};
  });
  const backwards=runs.slice().reverse();
- const joinBlinkAt=runs.find(run=>Number.isFinite(run.eraseAt))?.typedAt??Infinity;
+ const correctionBlinks=runs.filter(run=>Number.isFinite(run.eraseAt)).map(run=>run.typedAt);
  const clearAt=previousEnd+750;
  const visibleLetters=runs.reduce((sum,run)=>sum+(run.eraseAt===Infinity?run.text.length:0),0);
  const resolutionAt=clearAt+visibleLetters*clearKeyMs+50;
@@ -79,7 +79,7 @@
    }
   }
   if(cursor.parentElement!==active)active.append(cursor);
-  cursor.style.opacity=blinkOff(t-joinBlinkAt) || blinkOff(resolutionTime-1655) || resolutionTime>2650?'0':'1';
+  cursor.style.opacity=correctionBlinks.some(start=>blinkOff(t-start)) || blinkOff(resolutionTime-1655) || resolutionTime>2650?'0':'1';
   headline.style.opacity=1-ramp(resolutionTime,2660,460);
   // A single blend timeline begins only after the replacement message and its hold.
   const blendTime=Math.max(0,resolutionTime-2800);
