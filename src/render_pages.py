@@ -171,6 +171,7 @@ for key, (label, _, _, _, description) in PAGES.items():
         mini_scripts = ''.join(f'<script src="{versioned_asset(name + ".js")}" defer></script>' for name in ("vendor/gsap.min", "hero-features", "hero-demo", "demo-interactive"))
         mini = hero_demo().replace('class="fh-demo"', 'class="fh-demo" data-interactive')
         (OUT / "demo-interativo.html").write_text(f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Experimente o BEST</title>{mini_styles}{mini_scripts}</head><body class="circuito mini-system">{mini}</body></html>')
+        page = page.replace('<head>', f'<head><script src="{versioned_asset("page-start.js")}"></script>')
         savings = (ROOT / "pages" / "economia.html").read_text()
         page = page.replace(hero_demo(), hero_showcase() + "\n" + savings)
         page = page.replace('</head>', f'<link rel="stylesheet" href="{versioned_asset("savings.css")}"><script src="{versioned_asset("savings.js")}" defer></script></head>')
