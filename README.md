@@ -50,7 +50,7 @@ Follow BEST-System's own `AGENTS.md` and `docs/verification.md` when changing or
 
 1. Regenerate the HTML and check `git diff --check`.
 2. Open the page at desktop and mobile widths; verify that there is no horizontal page overflow.
-3. Watch the introduction: “Várias plataformas.”, “Professor enrolado.”, and “Os sinais surgem.” type on separate lines. On the fourth line, “Um aluno entra” changes to “Um aluno desistiu.” All four lines clear, “Não perca mais tempo” and “Nem alunos.” type, and only then do the icons blend once into BEST. Also check Skip and reduced motion.
+3. Watch the introduction. “Várias plataformas.”, “Professor enrolado.”, and “Os sinais surgem.” type on separate lines. The fourth line pauses at “Alunos satisf”, erases “satisf”, and types “frustrados” after “Alunos ”. All four lines clear, “Não perca mais tempo” and “Nem alunos.” type, and only then do the icons blend once into BEST. Also check Skip and reduced motion.
 4. Open the interactive demo, change portals, register the sample class, and inspect the result in the student portal. Close the modal with its button and Escape.
 5. Check navigation, feature comparisons, roadmap dragging, the contact modal, and the back-to-top control. Check browser errors and missing assets.
 6. After updating `main`, verify the existing GitHub Pages deployment and the custom domain.
