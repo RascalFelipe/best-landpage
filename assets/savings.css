@@ -81,20 +81,12 @@
 .retention-layout { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 5rem); border-top: 1px solid #786140; padding-top: 2rem; }
 .retention-layout h3 { font-size: 1.5rem; line-height: 1.2; font-weight: 600; }
 .retention-impact > p { max-width: 36rem; }
-.retention-total { color: #ffbd59; font-size: clamp(3.5rem, 7vw, 6rem); letter-spacing: -.05em; font-weight: 600; line-height: 1.15; margin: .65rem 0; font-variant-numeric: tabular-nums; }
+.retention-total { color: #ff7373; font-size: clamp(3.5rem, 7vw, 6rem); letter-spacing: -.05em; font-weight: 600; line-height: 1.15; margin: .65rem 0; font-variant-numeric: tabular-nums; }
 .retention-calendar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; margin: 1.5rem 0; }
 .retention-calendar > span { padding: .6rem .35rem; border-top: 2px solid #ffbd59; background: #252122; font-size: .875rem; text-align: center; animation: retention-month-in .3s ease-out; }
 .retention-calendar > span[hidden] { display: none; }
 .retention-calendar b { display: block; margin-top: .65rem; padding-block: .6rem; border: 1px dashed #a78049; color: #d0b58f; font-weight: 400; font-size: .8rem; }
 .retention-action { color: #d9d0c4; line-height: 1.6; }
-.retention-investment h3 strong { display: block; color: #ffbd59; font-size: 2.5rem; margin-top: .35rem; }
-.retention-investment h3 strong span { font-size: 1rem; font-weight: 400; margin-left: .35rem; }
-.retention-investment dl { margin: 1.25rem 0; display: grid; gap: .55rem; }
-.retention-investment dl > div { display: flex; justify-content: space-between; gap: 1rem; color: #c9c1b6; }
-.retention-investment dd { margin: 0; color: #f2f4f5; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.retention-net { border-top: 1px solid #494138; padding-top: .7rem; }
-.retention-payback { color: #ffbd59; font-size: 1.15rem; line-height: 1.45; }
-.retention-revenue { color: #c9c1b6; font-size: .875rem; margin-top: .7rem; }
 @keyframes retention-month-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 900px) { .retention-layout { grid-template-columns: 1fr; } }
 @media (max-width: 495px) { .retention-calendar { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
