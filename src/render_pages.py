@@ -1,0 +1,181 @@
+from hero_showcase import hero_showcase
+from hashlib import sha256
+from html import escape
+from pathlib import Path
+from hero_demo import HERO_SUBTITLE, hero_demo
+from cyber_components import cyber_sections, metric
+from professor_loop import professor_loop
+from unlock_console import unlock_console
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT.parent
+PAGES = {
+    "circuito": ("Circuito", "/circuito.html", "O loop do professor", "#percurso", "Um circuito para a próxima aula"),
+}
+
+
+def versioned_asset(filename):
+    digest = sha256((OUT / "assets" / filename).read_bytes()).hexdigest()[:12]
+    return f"/assets/{filename}?v={digest}"
+
+
+def icon(name):
+    shapes = {
+        "calendar": '<rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7 3v5m10-5v5M4 10.5h16"/>',
+        "grid": '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+        "play": '<path d="M8 4.5 19 12 8 19.5z"/>',
+        "close": '<path d="m5 5 14 14M19 5 5 19"/>',
+        "zoom": '<path d="M14 4h6v6M4 14v6h6M19.5 4.5l-6 6m-9 9 6-6"/>',
+        "pause": '<path d="M8 5v14m8-14v14"/>',
+        "aperture": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.25"/><path d="m12 3 4.9 6.8M21 12l-6.9 5.2M12 21l-5.1-7M3 12l7-5"/>',
+        "clock": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.5l3.5 2"/>',
+        "book": '<path d="M3 5h5c2.2 0 3.4.7 4 2.1C12.7 5.7 14 5 16 5h5v14h-5q-3.1 0-4 1.6-1-1.6-4-1.6H3z"/><path d="M12 7v13"/>',
+        "move": '<path d="M8 4v16m8-16v16"/>',
+        "check": '<path d="m4 12 5 5L20 6"/>',
+    }
+    return f'<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{shapes[name]}</svg>'
+
+
+def brand():
+    return '<span class="brand-icon" aria-hidden="true"></span><span class="wordmark">BEST</span><span class="brand-system">Sistema</span>'
+
+
+def header(key):
+    if key == "circuito":
+        return f'''<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="mast mast-chosen"><div class="shell mast-chosen-inner">
+  <a class="brand" href="#aula" aria-label="BEST — início"><span class="wordmark">BEST</span></a>
+  <nav class="mast-section-links" aria-label="Navegação principal">
+    <a href="#aula">O sistema</a>
+    <a href="#historia-da-best">Nossa história</a>
+    <a href="#desbloqueios">Recursos</a>
+    <a href="#roadmap-title">Próximas atualizações</a>
+  </nav>
+  <button class="mast-start mast-login" type="button" disabled title="Acesso ao sistema em breve" aria-label="Entrar — acesso ao sistema em breve">Entrar</button>
+</div></header>'''
+    name, url, anchor_text, anchor_url, _ = PAGES[key]
+    demo = '' if key == "circuito" else '\n    <button class="header-demo" type="button" data-book aria-label="Agendar demonstração"><span class="full-label">Agendar demonstração</span><span class="short-label" aria-hidden="true">Agendar demo</span></button>'
+    navigation = '' if key == "circuito" else f'<nav class="mast-nav" aria-label="Navegação principal"><a class="nav-anchor" href="{anchor_url}">{anchor_text}</a>{demo}</nav>'
+    return f'''
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="mast"><div class="shell mast-inner">
+  <a class="brand" href="/" aria-label="BEST Sistema — início">{brand()}</a>
+{navigation}
+</div></header>'''
+
+
+def footer(key):
+    prefix = "" if key == "circuito" else "/"
+    main = f'''<div class="foot-main">
+        <a class="brand" href="{prefix}#aula" aria-label="BEST Sistema — início">{brand()}</a>
+        <nav aria-label="Navegação do rodapé">
+          <a href="{prefix}#aula">O sistema</a>
+          <a href="{prefix}#historia-da-best">Nossa história</a>
+          <a href="{prefix}#desbloqueios">Recursos</a>
+          <a href="{prefix}#roadmap-title">Próximas atualizações</a>
+          <button type="button" data-book>Agendar demonstração</button>
+        </nav>
+      </div>
+      <div class="foot-divider" aria-hidden="true"></div>''' if key != "circuito" else ""
+    return f'''<footer class="foot foot-centered{' foot-compact' if key == 'circuito' else ''}"><div class="shell">{main}
+      <div class="foot-bottom">
+        <p>© 2026 BEST. Todos os direitos reservados.</p>
+        <a class="foot-contact" href="https://wa.me/5511999324853" target="_blank" rel="noopener" aria-label="Falar com a BEST no WhatsApp, abre em outra aba">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-4.9A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="m8.2 7.3 1.6-.3 1 2.4-1.1.9a8 8 0 0 0 3.9 3.9l.9-1.1 2.4 1-.3 1.6c-.2 1-1.3 1.3-2.2 1.1-3.5-.9-6.2-3.6-7.1-7.1-.2-.9.1-2 1.1-2.2"/></svg>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div></footer>'''
+
+
+def dialogs(has_unlock):
+    pillar_interests = '''
+    <label><input type="radio" name="interest" value="apoio e acompanhamento de alunos"> Apoio e acompanhamento de alunos</label>
+    <label><input type="radio" name="interest" value="formação de professores"> Formação de professores</label>
+    <label><input type="radio" name="interest" value="treinamentos corporativos"> Treinamentos corporativos</label>''' if has_unlock else ""
+    return f'''
+<dialog id="booking" class="pop" aria-labelledby="booking-title"><div class="pop-body">
+  <button class="pop-close" aria-label="Fechar" type="button" data-close>{icon("close")}</button>
+  <p class="eyebrow" data-contact-purpose>Demonstração do BEST</p><h2 id="booking-title">O que você quer ver?</h2>
+  <p data-contact-detail>Escolha o assunto para combinar um horário com Felipe pelo WhatsApp.</p>
+  <fieldset id="interests"><legend>Meu foco</legend>
+    <label><input type="radio" name="interest" value="preparo das aulas" checked> Preparo das aulas</label>
+    <label><input type="radio" name="interest" value="Track Forge"> Track Forge</label>
+    <label><input type="radio" name="interest" value="gestão de professores"> Gestão de professores</label>{pillar_interests}
+  </fieldset>
+  <a class="primary" id="contact-link" href="https://wa.me/5511999324853?text=Ol%C3%A1%2C%20Felipe%21%20Quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20BEST." target="_blank" rel="noopener">Continuar no WhatsApp</a>
+</div></dialog>
+<dialog id="film" class="media-dialog" aria-labelledby="film-title"><div class="media-bar"><strong id="film-title">Uma atividade, dois contextos</strong><button type="button" data-close aria-label="Fechar vídeo">{icon("close")}</button></div>
+  <video id="prep-film" controls playsinline preload="none" poster="/assets/media/atividade.webp"><source src="/assets/media/preparo.mp4" type="video/mp4"><track kind="captions" srclang="pt-BR" label="Português" src="/assets/media/preparo.vtt" default></video>
+  <p>Gravação do Exercises Lab com dados de demonstração. O professor adapta a atividade e confere a resposta na visão do aluno.</p>
+</dialog>
+<dialog id="lightbox" class="media-dialog" aria-labelledby="light-title"><div class="media-bar"><strong id="light-title">Tela do sistema</strong><button type="button" data-close aria-label="Fechar imagem">{icon("close")}</button></div>
+  <img id="light-img" alt=""><p>Captura do BEST com dados de demonstração.</p>
+</dialog>'''
+
+
+for key, (label, _, _, _, description) in PAGES.items():
+    body = (ROOT / "pages" / (key + ".html")).read_text()
+    cyber = key in ("circuito", "pulso", "modulo")
+    if cyber:
+        body = cyber_sections(body, key, icon)
+    elif key == "ritmo":
+        body = body.replace("{{metric}}", metric())
+    has_unlock = key in ("desbloqueios", "circuito")
+    if has_unlock:
+        body = body.replace("{{unlock}}", unlock_console(standalone=key == "desbloqueios"))
+    if key == "circuito":
+        body = body.replace("{{hero_demo}}", hero_demo())
+        body = body.replace("{{hq_story}}", (ROOT / "pages" / "historia.html").read_text())
+        body = body.replace("{{comic_stylesheet}}", versioned_asset("quadrinhos/edicao.css"))
+        body = body.replace("{{professor_loop}}", professor_loop())
+    for item in ("play", "calendar", "zoom", "pause", "aperture", "clock", "book", "move", "check", "close"):
+        body = body.replace("{{" + item + "}}", icon(item))
+    styles = ["cyber"] if cyber or key == "desbloqueios" else []
+    if key != "desbloqueios":
+        styles.append(key)
+    if has_unlock:
+        styles.append("unlock")
+    if key == "circuito":
+        styles.extend(["hero-demo", "hero-award", "hero-features", "best-story", "professor-loop", "interactive-grid"])
+    style_urls = [versioned_asset(f"{sheet}.css") if sheet in ("circuito", "unlock", "best-story", "professor-loop", "hero-demo", "hero-features", "interactive-grid") else f"/assets/{sheet}.css" for sheet in styles]
+    style = "".join(f'<link rel="stylesheet" href="{url}">' for url in style_urls)
+    scripts = ['vendor/gsap.min','common']
+    if key in ("ritmo", "pulso", "modulo"):
+        scripts.append("metric")
+    if cyber:
+        scripts.append("signal")
+        if key != "circuito":
+            scripts.append("route")
+    if key == "circuito":
+        scripts.extend(["hero-features", "hero-demo", "demo-topic", "best-story", "quadrinhos/leitura", "professor-loop", "roadmap", "interactive-grid"])
+    if key not in ("circuito","desbloqueios"):
+        scripts.append(key)
+    script_urls = [versioned_asset(f"{script}.js") if has_unlock and script in ("common", "signal", "roadmap", "best-story", "quadrinhos/leitura", "professor-loop", "hero-demo", "hero-features", "interactive-grid") else f"/assets/{script}.js" for script in scripts]
+    tags = ''.join(f'<script src="{url}" defer></script>' for url in script_urls)
+    if has_unlock:
+        tags += f'<script src="{versioned_asset("unlock.js")}" defer></script>'
+    theme = dict(desbloqueios='#1b191a', caderno='#f7f5ed', estudio='#121712', ritmo='#1629ad', circuito='#100f0e', pulso='#16091c', modulo='#e9e8ef')[key]
+    page_title = f'{label} · BEST Sistema para professores'
+    page_description = f'{description}. Explore o preparo de aulas, o Track Forge e a gestão de turmas no BEST.'
+    if key == "circuito":
+        page_title = 'BEST · Sistema para professores e escolas'
+        page_description = HERO_SUBTITLE
+    back_top = '<button class="back-to-top" type="button" aria-label="Voltar ao topo" title="Voltar ao topo" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button>' if key == "circuito" else ""
+    page = f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="{theme}">
+<title>{escape(page_title)}</title><meta name="description" content="{escape(page_description)}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preload" as="font" type="font/woff" href="/assets/fonts/ChakraPetch.woff" crossorigin><link rel="stylesheet" href="{versioned_asset('common.css')}">{style}{tags}</head>
+<body class="{key}{' cyber' if cyber or key == 'desbloqueios' else ''}">{header(key)}<main id="conteudo">{body}</main>{footer(key)}{back_top}{dialogs(has_unlock)}</body></html>'''
+    if key == "circuito":
+        (OUT / "hero-anterior.html").write_text(page)
+        mini_styles = ''.join(f'<link rel="stylesheet" href="{versioned_asset(name + ".css")}">' for name in ("common", "circuito", "hero-demo", "hero-award", "hero-features", "demo-interactive"))
+        mini_scripts = ''.join(f'<script src="{versioned_asset(name + ".js")}" defer></script>' for name in ("vendor/gsap.min", "hero-features", "hero-demo", "demo-interactive"))
+        mini = hero_demo().replace('class="fh-demo"', 'class="fh-demo" data-interactive')
+        (OUT / "demo-interativo.html").write_text(f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Experimente o BEST</title>{mini_styles}{mini_scripts}</head><body class="circuito mini-system">{mini}</body></html>')
+        page = page.replace(hero_demo(), hero_showcase())
+        page = page.replace('</head>', f'<link rel="stylesheet" href="{versioned_asset("hero-showcase.css")}"><script src="{versioned_asset("hero-opening.js")}" defer></script><script src="{versioned_asset("hero-showcase.js")}" defer></script></head>')
+        for script in ("hero-features", "hero-demo", "demo-topic"):
+            page = page.replace(f'<script src="{versioned_asset(script + ".js")}" defer></script>', '')
+            page = page.replace(f'<script src="/assets/{script}.js" defer></script>', '')
+    (OUT / (key + ".html")).write_text(page)
+    if key == "circuito":
+        (OUT / "index.html").write_text(page)

@@ -1,0 +1,1 @@
+import{O as e}from"./chunk-OJRVQP5D.js";var c={id:"demo-school",name:"BEST",publicKey:"best"},s=()=>({school:c}),r="best:collect-unsaved-drafts";function a({onChange:o,onConnectionChange:t}){return t("live"),e.addEventListener("change",o),()=>e.removeEventListener("change",o)}export{s as a,r as b,a as c};

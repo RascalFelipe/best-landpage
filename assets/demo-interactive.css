@@ -1,0 +1,26 @@
+.mini-system{margin:0;background:#1b191a}
+.mini-system .feature-hero{padding:14px;background:none;min-height:0}
+.mini-system .fh-shell{width:100%;max-width:none;padding:0}
+.mini-system .fh-intro,.mini-system .fh-booking,.mini-system .fh-play,.mini-system [data-do="sound"],.mini-system .fh-caption{display:none!important}
+.mini-system .fh-app{--fh-viewport-height:max(390px,calc(100dvh - 220px));box-shadow:none}
+.mini-system .fh-tabs{margin-top:0}
+.mini-system .fh-transport{margin:10px 0}
+@media(max-width:600px){.mini-system .feature-hero{padding:8px}.mini-system .fh-tabs{display:flex;overflow-x:auto;justify-content:flex-start}.mini-system .fh-tabs button{flex-shrink:0}.mini-system .fh-app{--fh-viewport-height:max(380px,calc(100dvh - 210px))}}
+
+.mini-system .fh-demo{width:100%;max-width:none}
+.mini-system [data-do="explore"]{display:none!important}
+
+.mini-system .fh-transport,.mini-system .fh-perspectives{display:none!important}
+.mini-system .fh-app{grid-template-rows:auto var(--fh-viewport-height);--fh-viewport-height:max(390px,calc(100dvh - 150px))}
+.mini-system .fh-chrome{flex-wrap:wrap;gap:10px;min-height:64px}
+.mini-portal-controls{display:flex;align-items:center;flex-wrap:wrap;gap:18px}
+.mini-portal-controls button{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #ffbd5970;border-radius:8px;background:#ffbd5910;color:#ffcf84;font:inherit;font-size:14px;cursor:pointer}
+.mini-portal-controls button:hover{background:#ffbd5925;border-color:#ffbd59}
+.mini-result-prompt{flex-basis:100%;margin:0;padding:10px 13px;border-left:3px solid #ffbd59;background:#ffbd590c;color:#f2d8b0;font-size:15px;line-height:1.5}
+@media(max-width:600px){.mini-system .fh-account{display:none}.mini-portal-controls{gap:8px}.mini-portal-controls button{font-size:13px}}
+
+.mini-portal-choices{display:flex;align-items:stretch;gap:7px}
+.mini-portal-choices button{white-space:nowrap;min-width:85px;justify-content:center;background:transparent;border-color:#665747;color:#c8c1b8}
+.mini-portal-choices button[aria-pressed="true"]{background:#ffbd59;color:#211a12;border-color:#ffbd59;font-weight:600}
+.mini-portal-choices button.has-result:not([aria-pressed="true"]){border-color:#ffbd59;box-shadow:0 0 0 2px #ffbd591a;color:#ffd593}
+@media(max-width:600px){.mini-portal-controls{width:100%;gap:10px}.mini-portal-choices{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.mini-portal-choices button{min-width:0;padding:10px 8px}}

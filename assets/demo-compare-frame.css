@@ -1,0 +1,10 @@
+/* Only loaded inside the comparison viewer. Both original pages keep their own demo styles. */
+html {scroll-behavior:auto; scroll-padding:0;}
+body {background:#191718;}
+body > :not(main):not(dialog), #conteudo > :not(.feature-hero):not(.fh-symbols), .feature-hero .fh-intro {display:none!important;}
+.feature-hero {background:transparent; overflow:visible; --fh-compare-height:clamp(20rem,72vw,34.625rem);}
+.feature-hero::before {display:none;}
+.feature-hero .fh-shell {width:100%; padding:3px; gap:0;}
+/* The outer frame follows the demo height, so size the nested portal from its width. */
+.feature-hero .fh-product {height:var(--fh-viewport-height,clamp(26rem,58vw,36rem));}
+.feature-hero .fh-product.fh-track-editor {height:var(--fh-viewport-height,clamp(33rem,80vw,40rem));}

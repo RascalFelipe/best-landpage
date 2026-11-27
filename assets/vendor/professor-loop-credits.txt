@@ -1,0 +1,77 @@
+Orbiting Circles — Magic UI
+Source: https://magicui.design/docs/components/orbiting-circles
+https://github.com/magicuidesign/magicui/blob/main/LICENSE.md
+
+MIT License
+Copyright (c) Magic UI
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Tool logos
+Google Agenda — Google Workspace product logo
+https://www.gstatic.com/images/branding/productlogos/calendar_2026/v2/web/192px.svg
+
+Outlook — 2025 Microsoft product logo, Wikimedia Commons reproduction
+https://commons.wikimedia.org/wiki/File%3AMicrosoft%20Outlook%20Icon%20%282025%E2%80%93present%29.svg
+
+Calendly — Official Calendly product icon
+https://calendly.com/media/favicon/icon.svg
+
+ESL Brains — Official ESL Brains product icon
+https://eslbrains.com/wp-content/uploads/2020/12/cropped-See-our-ESL-lesson-plans-and-worksheets-for-teaching-adults-which-touch-contemporary-topics.-All-materials-are-based-on-TED-Talks-or-other-video-materials.-192x192.png
+
+Off2Class — Official Off2Class product icon
+https://www.off2class.com/wp-content/uploads/2021/01/cropped-o2c_logo_512-1-192x192.png
+
+TeachingEnglish — Official British Council TeachingEnglish icon
+https://www.teachingenglish.org.uk/themes/custom/britishcouncil_te/favicon.png
+
+Notion — SVG Logos, CC0-1.0 compilation; Notion brand mark
+https://icon-sets.iconify.design/logos/notion-icon/
+
+Obsidian — Official Obsidian gradient logo from https://obsidian.md/brand
+https://obsidian.md/images/obsidian-logo-gradient.svg
+
+Trello — SVG Logos, CC0-1.0 compilation; Atlassian brand mark
+https://icon-sets.iconify.design/logos/trello/
+
+Canvas LMS — Canvas LMS mark from Dashboard Icons; see https://dashboardicons.com/icons/canvas-lms
+https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/canvas-lms.svg
+
+Google Classroom — Google Classroom official downloadable square logo, standard yellow stroke
+https://developers.google.com/static/workspace/classroom/assets/classroom_square_logo.zip
+
+Moodle — Official Moodle product icon
+https://moodle.org/theme/moodleorg/pix/favicons/favicon-192.webp
+
+Canva — Official Canva app logo
+https://static.canva.com/domain-assets/canva/static/images/android-192x192-2.png
+
+Google Apresentações — Google Workspace product logo
+https://www.gstatic.com/images/branding/productlogos/slides_2026/v2/web/192px.svg
+
+PowerPoint — 2025 Microsoft product logo, Wikimedia Commons reproduction
+https://commons.wikimedia.org/wiki/File%3AMicrosoft%20Office%20PowerPoint%20%282025%E2%80%93present%29.svg
+
+Kaits — Official Kaits app icon
+https://play.google.com/store/apps/details?id=br.com.kaits
+https://play-lh.googleusercontent.com/N_BiDek1PjBPBAsK4v9eqHwDXtlDHVCHXEPCjqjC2qHVYmccz-XjH0qHpD-z8K1sXv00y5x7EafKWzxSMXiNsQ=w240-h480
+
+Sponte — Official Sponte logo
+https://www.sponte.com.br/hubfs/raw_assets/public/sponte-2026/css/images/logomobilesponte.png

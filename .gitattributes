@@ -1,0 +1,4 @@
+# Preserve upstream license and compiled vendor text as supplied.
+assets/fonts/*.txt -whitespace
+assets/vendor/* -whitespace
+demo/chunks/* -whitespace

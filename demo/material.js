@@ -1,0 +1,1 @@
+import{a as t}from"./chunks/chunk-YQX33M4E.js";import"./chunks/chunk-DCANE7XH.js";var r=new URLSearchParams(location.search).get("lesson")??"prazo",e=t[r]??t.prazo;document.title=e.title+" \xB7 BEST";for(let[o,a]of Object.entries(e))document.querySelector("[data-"+o+"]").textContent=a;

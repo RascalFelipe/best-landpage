@@ -1,0 +1,59 @@
+.ritmo{--surface:#f7f6ed;--ink:#101b35;--muted:#47516a;--rule:#c9cbbd;--button:#ebf68c;--button-text:#142371;--footer:#f0f1dc;--focus:#a9480a}
+.ritmo .mast{background:#182ab0;color:#fafbef}
+.ritmo .mast-inner{border-color:#7682d3}
+.ritmo .brand-system{border-color:#7a86d3}
+.ritmo .header-demo{color:#192878;background:#edf68c;border-color:#edf68c}
+.ritmo .mast :is(a,button):focus-visible,.pace-hero :is(a,button):focus-visible{outline-color:white}
+.pace-hero{background:#182ab0;color:#faf9ed;overflow:hidden;position:relative}
+.pace-cover{position:relative;min-height:clamp(32rem,43vw,42rem);display:flex;align-items:center;isolation:isolate}
+.pace-copy{position:relative;z-index:2;width:64%;padding-block:3.6rem}
+.pace-label{display:flex;gap:.6rem;align-items:center;color:#f0f6a3}
+.pace-label::before{content:"";width:1.6rem;height:.6rem;border-block:2px solid currentColor}
+.pace-copy h1,.reveal-intro h2,.pace-end h2{font-family:var(--site-font);font-weight:600;line-height:.86;letter-spacing:-.035em;margin:0}
+.pace-copy h1{font-size:clamp(5rem,8.6vw,9.8rem);margin:1.15rem 0 1.5rem}
+.pace-copy h1 em,.pace-end h2 em{font-style:normal;color:#eaf38b}
+.pace-copy .lead{max-width:28rem;font-size:clamp(1.02rem,1.18vw,1.17rem);color:#f1f3ff}
+.pace-copy .actions{margin-top:1.7rem}.pace-copy .primary,.pace-end .primary{border-radius:2rem}.pace-copy .text-action{color:#fff}
+.timer-photo{position:absolute;z-index:0;top:0;bottom:0;right:-7vw;width:60%;overflow:hidden;background:#182ab0}
+.timer-photo img{width:100%;height:100%;object-fit:cover;object-position:48% 51%}
+.timer-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#182ab0,rgba(24,42,176,.68) 8%,rgba(24,42,176,.12) 22%,transparent 36%)}
+.pace-rule{height:.65rem;background:#e9f78c;background-image:repeating-linear-gradient(90deg,transparent 0 calc(2.2rem - 1px),#37448a calc(2.2rem - 1px) 2.2rem)}
+.pace-calculator{background:#eaf396;padding-block:3.5rem 4.3rem;--focus:#243ca1}
+.pace-section-head{display:flex;align-items:center;gap:1rem;color:#26304b}
+.pace-section-head>span{height:1px;background:#929a79;flex:1}
+.pace-section-head p:not(.eyebrow){font-size:.83rem}
+/* The comparison runs automatically when it enters the viewport. */
+.pace-calculator .auto-metric{display:grid;grid-template-columns:1fr 1fr;gap:10%;align-items:center}
+.pace-calculator .metric-kicker{font:600 .83rem/1.4 var(--site-font);text-transform:uppercase;letter-spacing:.1em}
+.pace-calculator .metric-number{font:700 clamp(6.8rem,12vw,13rem)/.9 var(--site-font);letter-spacing:-.05em;color:#2634a4;margin:.45rem 0;font-variant-numeric:tabular-nums}
+.pace-calculator .metric-number span:last-child{font-size:.5em;vertical-align:top;display:inline-block;margin-top:.1em}
+.pace-calculator .number-side h2{font:600 clamp(1.25rem,2vw,1.9rem)/1.2 var(--site-font);letter-spacing:-.04em}
+.pace-calculator .metric-pair{display:flex;justify-content:space-between;gap:1rem;font-size:1rem}
+.pace-calculator .metric-bar{height:4px;background:#a3b16b;margin:.4rem 0 1.05rem}
+.pace-calculator .metric-bar i{display:block;width:100%;height:100%;background:#667e28;transform-origin:left}
+.pace-calculator .metric-bar.alt i{width:75%;background:#2634a4}
+.pace-calculator .metric-detail p{color:#38452c;font-size:.9rem}
+@media(max-width:750px){.pace-calculator .auto-metric{grid-template-columns:1fr;gap:1.2rem}}
+.reveal-section{padding-block:4rem 4.4rem}
+.reveal-intro{display:grid;grid-template-columns:1.05fr .95fr;gap:8%;align-items:end;padding:2rem 0}
+.reveal-intro h2,.pace-end h2{font-size:clamp(3.3rem,5.8vw,6.4rem)}
+.reveal-intro h2 em{font-style:normal;color:#2637a8}
+.reveal-intro p{color:#485069;max-width:29rem}
+.split-stage{position:relative;--split:50%;background:#1e1b1d;aspect-ratio:2.17;border:1px solid #454755;overflow:hidden;isolation:isolate}
+.split-stage img{width:100%;height:100%;object-fit:cover;object-position:center 23%;display:block}
+.split-layer{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.side-label{position:absolute;top:.75rem;padding:.25rem .65rem;line-height:1.35;font-size:.8rem;font-weight:700;background:#eef694;color:#1a276e;pointer-events:none;border-radius:2px}
+.teacher-label{left:.85rem}.student-label{right:.85rem;background:#e8eafa}
+.split-line{position:absolute;top:0;bottom:0;left:var(--split);width:3px;background:#edf78e;transform:translateX(-50%);pointer-events:none}
+.split-line span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:2.8rem;height:2.8rem;border-radius:100%;display:grid;place-items:center;background:#edf78e;color:#22339d;box-shadow:0 1px 8px #0005}
+.split-input{position:absolute;inset:0;height:100%;width:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.split-stage:focus-within{outline:3px solid #263bb9;outline-offset:4px}
+.split-wrap figcaption{display:flex;align-items:center;gap:.8rem;justify-content:space-between;padding:.65rem 0;font-size:.8rem;color:var(--muted)}
+.small-play{display:inline-flex;align-items:center;gap:.35rem;font-weight:600;color:#2235a0;line-height:1.25}.small-play .icon{width:.85rem;height:.85rem}
+.pace-end{background:#1a2db1;color:#fffcef;padding:3.6rem 0}
+.pace-end>.shell{display:grid;grid-template-columns:1.05fr .95fr;gap:8%;align-items:center}
+.pace-end .eyebrow{color:#eaf38b;margin-bottom:.8rem}
+.pace-end p:not(.eyebrow){max-width:29rem;margin-bottom:1.1rem}
+@media(max-width:900px) and (min-width:751px){.pace-copy h1{font-size:5.1rem}.pace-copy .lead{max-width:23rem}}
+@media(max-width:750px){.pace-cover{width:100%;display:block;min-height:0}.pace-copy{width:100%;padding:2.7rem 1.2rem 1.35rem}.pace-copy h1{font-size:clamp(4.4rem,12.3vw,7rem);margin:.95rem 0 1.2rem}.timer-photo{position:relative;right:auto;width:100%;height:clamp(14rem,55vw,23rem)}.timer-photo img{object-position:center 47%}.timer-photo:after{background:linear-gradient(180deg,#182ab0,transparent 18%)}.pace-calculator,.reveal-section{padding-block:2.7rem}.reveal-intro,.pace-end>.shell{grid-template-columns:1fr}.pace-section-head{gap:.55rem}.pace-section-head p:not(.eyebrow){font-size:.75rem}.reveal-intro{gap:1rem;padding:1.5rem 0}.split-stage{aspect-ratio:1.26}.split-stage img{object-fit:contain}.pace-end{padding:2.7rem 0}.pace-end>.shell{gap:1.3rem}.split-wrap figcaption{align-items:flex-start}.small-play{justify-content:flex-end}.pace-copy .actions{margin-top:1.35rem}}
+@media(max-width:750px){.pace-copy h1{font-size:clamp(3rem,14.3vw,6rem);text-wrap:wrap}}
