@@ -79,9 +79,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ac
 .byline{display:flex;align-items:center;gap:.28em;font-size:clamp(.88rem,1.1vw,1.12rem);font-weight:440;letter-spacing:.012em;color:#f9ecce}
 .byline>span{width:30px;height:3px;background:var(--ochre);margin-right:9px}
 .byline b{font-weight:720}
-.cover h3{width:min(43%,505px);line-height:0;margin:clamp(8px,1.1vw,20px) 0 clamp(12px,1.5vw,23px);transform:rotate(-1.5deg);transform-origin:35% 55%}
-.cover #book-title{container-type:inline-size;font-family:"Oferta do Dia",Barlow,sans-serif;font-weight:400;color:var(--cream);text-shadow:0 2px 5px #162225}
-.cover #book-title span{display:block;font-size:21cqi;line-height:1.05;white-space:nowrap}
+.cover h3{width:min(43%,505px);line-height:0;margin:clamp(8px,1.1vw,20px) 0 clamp(12px,1.5vw,23px);transform:none}
 .location{position:absolute;right:3.5%;bottom:7.2%;padding:6px 11px 7px;font-size:clamp(1rem,1.25vw,1.2rem);font-weight:630;color:#25251f;background:#faf0cd;border:1.5px solid #27241e;box-shadow:2px 2px #443326;transform:rotate(-2deg)}
 .book-pages{width:min(var(--max),100%);margin:0 auto;padding:0 clamp(14px,3.2vw,50px)}
 .chapter{scroll-margin-top:8px;margin:clamp(45px,6.8vw,95px) auto 0}
@@ -488,7 +486,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ac
   clip-path:polygon(0 0,100% 0,100% 98.5%,0 100%);
 }
 .cover-content { padding:calc(var(--toc-inset) + var(--toc-height) + .5rem) 5% .5rem; }
-.cover h3 { width:min(40%,calc(var(--story-window-height,60svh) * .60),27rem); margin:.32rem 0; }
+.cover h3 { width:min(46%,calc(var(--story-window-height,60svh) * .72),32rem); margin:.32rem 0; }
 .cover-art { object-position:center 58%; }
 .chapter:first-child { margin-top:clamp(.9rem,1.45vw,1.4rem); }
 .voice-opening { padding:clamp(.85rem,1.6vw,1.45rem) clamp(1rem,2.25vw,2rem); }
@@ -496,12 +494,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ac
   .byline { font-size:.875rem; }
   .cover { height:clamp(13rem,calc(var(--story-window-height,60svh) * .61),24rem); }
   .cover-content { padding-inline:4%; justify-content:flex-start; }
-  .cover h3 { width:min(50%,calc(var(--story-window-height,60svh) * .39),14rem); margin:.4rem 0; }
+  .cover h3 { width:min(56%,calc(var(--story-window-height,60svh) * .48),16rem); margin:.4rem 0; }
   .cover-art { inset:0; width:100%; height:100%; object-position:72% 60%; }
   .cover-wash { background:linear-gradient(105deg,#122428d9 0%,#16282b35 45%,transparent 70%); }
   .location { right:3%; bottom:5%; padding:3px 7px; font-size:.9rem; }
 }
 @media(max-height:480px){
   .cover { height:max(9rem,calc(var(--story-window-height,50svh) * .7)); }
-  .cover h3 { width:min(37%,calc(var(--story-window-height,50svh) * .49)); }
+  .cover h3 { width:min(40%,calc(var(--story-window-height,50svh) * .53)); }
 }
