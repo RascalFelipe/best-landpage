@@ -2,7 +2,7 @@
 
 (() => {
   if (!document.body.classList.contains("circuito")) return;
-  const selectors = ".feature-hero,.story-intro,.teacher-loop,.ul-intro,.ul-rail,.ul-inspector,.feature-roadmap,.cyber-end,.foot-centered";
+  const selectors = ".feature-hero,.savings,.story-intro,.teacher-loop,.ul-intro,.ul-rail,.ul-inspector,.feature-roadmap,.cyber-end,.foot-centered";
   const layers = new Map();
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const pointer = matchMedia("(hover: hover) and (pointer: fine)");
