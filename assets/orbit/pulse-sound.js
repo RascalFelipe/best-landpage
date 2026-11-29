@@ -3,6 +3,22 @@ export function mountPulseSound() {
   const experience = document.querySelector('.best-orbit-experience');
   const disc = experience.querySelector('.launch-disc');
   let context, buffer, source, arrivalBuffer, arrivalSource, loading;
+  const enableSound = document.createElement('button');
+  enableSound.type = 'button';
+  enableSound.className = 'experience-enable-sound';
+  enableSound.textContent = 'Ativar som';
+  enableSound.title = 'Ativar os efeitos sonoros desta seção';
+  enableSound.hidden = true;
+  experience.append(enableSound);
+  let inView = false;
+  function syncControl() {
+    enableSound.hidden = !inView || Boolean(context?.state === 'running' && buffer && arrivalBuffer);
+  }
+  new IntersectionObserver(entries => {
+    inView = entries[0].isIntersecting;
+    syncControl();
+  }, {threshold:0}).observe(experience);
+  enableSound.addEventListener('click', unlock);
   const stop = () => { if (source) { source.stop(); source = null; } };
   function loadSounds() {
     if (loading) return loading;
@@ -16,17 +32,20 @@ export function mountPulseSound() {
         const response = await fetch(url);
         if (response.ok) save(await context.decodeAudioData(await response.arrayBuffer()));
       } catch { /* A later interaction can retry this asset. */ }
-    })).finally(() => { loading = null; });
+    })).finally(() => { loading = null; syncControl(); });
     return loading;
   }
   function unlock() {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     if (!AudioContext || document.hidden) return;
     try {
-      context ||= new AudioContext();
+      if (!context) {
+        context = new AudioContext();
+        context.onstatechange = syncControl;
+      }
       // Resume inside every eligible gesture, including touch release/click.
       // A blocked first attempt must not consume the only chance to enable sound.
-      if (context.state !== 'running') context.resume().catch(() => {});
+      if (context.state !== 'running') context.resume().then(syncControl).catch(syncControl);
       // Do not wait for autoplay permission before fetching and decoding.
       void loadSounds();
     } catch { /* Keep the visual experience available if audio is unavailable. */ }

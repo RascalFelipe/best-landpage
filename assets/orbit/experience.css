@@ -312,3 +312,8 @@ html[data-orbit-locked] .back-to-top,body:has(.experience-skip:not([hidden])) .b
 /* Keep the orbiting invitation above the central portrait. */
 .experience[data-phase=awaiting] .single-orbit{z-index:20}
 .best-launch .launch-hint{z-index:2;text-shadow:0 1px 5px #1b191a}
+
+/* A direct hash refresh may reach the animation before an audio gesture. */
+.experience-enable-sound{position:fixed;left:clamp(1.25rem,5vw,5rem);bottom:max(1rem,env(safe-area-inset-bottom));z-index:46;min-height:44px;padding:.55rem .85rem;border:1px solid #b69a6a80;background:#191716f2;color:#e7c999;font:inherit;font-size:.9rem;cursor:pointer}
+.experience-enable-sound:hover,.experience-enable-sound:focus-visible{border-color:#ffbd59;color:#ffcf83}
+.experience-enable-sound[hidden]{display:none}

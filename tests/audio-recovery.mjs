@@ -9,6 +9,10 @@ experience.querySelector = selector => selector === '.launch-disc' ? disc : skip
 disc.getBoundingClientRect = () => ({ top: 10, bottom: 60 });
 document.querySelector = () => experience;
 document.hidden = false;
+let soundButton;
+document.createElement = () => { const el = new EventTarget(); return el; };
+experience.append = el => { soundButton = el; };
+globalThis.IntersectionObserver = class { constructor(callback) { this.callback = callback; } observe() { this.callback([{isIntersecting:true}]); } };
 Object.assign(globalThis, { document, window, innerHeight: 800 });
 globalThis.MutationObserver = class { observe() {} };
 let audio, allowed = false, plays = 0, stops = 0, attempts = 0;
@@ -34,13 +38,15 @@ const code = await readFile(new URL('../assets/orbit/pulse-sound.js', import.met
 const { mountPulseSound } = await import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'));
 mountPulseSound();
 await flush();
+assert.equal(soundButton.hidden, false, 'Blocked refresh offers an audio activation button');
 assert.equal(requests.size, 2, 'Assets load even when autoplay is denied');
 document.dispatchEvent(new Event('pointerdown'));
 await flush();
 allowed = true;
-document.dispatchEvent(new Event('pointerup'));
+soundButton.dispatchEvent(new Event('click'));
 await flush();
-assert.equal(audio.state, 'running', 'Touch release retries blocked activation');
+assert.equal(audio.state, 'running', 'Activation button recovers audio after a blocked refresh');
+assert.equal(soundButton.hidden, true, 'Activation control hides once both sounds are ready');
 experience.dispatchEvent(new Event('orbit:reveal'));
 assert.equal(plays, 1, 'Failed arrival download was retried');
 assert.equal(requests.get('/assets/orbit/audio/best-pulse.mp3'), 1, 'Successful assets are reused');
