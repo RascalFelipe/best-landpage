@@ -89,7 +89,11 @@
 .retention-action { color: #d9d0c4; line-height: 1.6; }
 @keyframes retention-month-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 900px) { .retention-layout { grid-template-columns: 1fr; } }
-@media (max-width: 495px) { .retention-calendar { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 495px) {
+  .retention-calendar { gap: .25rem; }
+  .retention-calendar > span { padding: .5rem .1rem; font-size: .7rem; }
+  .retention-calendar b { font-size: .65rem; }
+}
 @media (prefers-reduced-motion: reduce) { .retention-calendar > span { animation: none; } }
 
 /* Distinguish recoverable time from potential subscription savings. */

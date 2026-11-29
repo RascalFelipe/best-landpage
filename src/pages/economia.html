@@ -6,27 +6,27 @@
       <div class="savings-period">
         <div class="savings-label">
           <label for="savings-months">Período da simulação</label>
-          <span data-savings-period>6 meses</span>
+          <span data-savings-period>12 meses</span>
         </div>
-        <input id="savings-months" type="range" min="1" max="6" value="6" step="1" aria-valuetext="6 meses letivos" disabled>
-        <div class="savings-ends" aria-hidden="true"><span>1 mês</span><span>1 semestre</span></div>
+        <input id="savings-months" type="range" min="1" max="12" value="12" step="1" aria-valuetext="12 meses" disabled>
+        <div class="savings-ends" aria-hidden="true"><span>1 mês</span><span>1 ano</span></div>
       </div>
     </div>
     <div class="savings-results">
       <div class="savings-pair">
         <div class="savings-metric savings-time">
-          <h3><strong><span data-savings="hours">−100</span> h</strong> de tempo perdido que você pode recuperar</h3>
+          <h3><strong><span data-savings="hours">−200</span> h</strong> de tempo perdido que você pode recuperar</h3>
           <dl>
-            <div><dt>Rotina manual</dt><dd data-savings="manualTime">120 h</dd></div>
-            <div><dt>Com o BEST</dt><dd data-savings="bestTime">20 h</dd></div>
+            <div><dt>Rotina manual</dt><dd data-savings="manualTime">240 h</dd></div>
+            <div><dt>Com o BEST</dt><dd data-savings="bestTime">40 h</dd></div>
           </dl>
           <p class="savings-assumption">Cenário ilustrativo: de 60 para 10 min/dia para preparar aulas, organizar materiais e cuidar da gestão. Cerca de 83% menos tempo, em 20 dias por mês.</p>
         </div>
         <div class="savings-metric savings-cash" data-saving-state="positive">
-          <h3><strong data-savings="money">+R$ 612</strong> <span data-cost-comparison>de economia potencial em 6 meses</span></h3>
+          <h3><strong data-savings="money">+R$ 1.224</strong> <span data-cost-comparison>de economia potencial em 12 meses</span></h3>
           <dl>
-            <div><dt>Assinaturas do exemplo</dt><dd data-savings="manualCost">R$ 2.112</dd></div>
-            <div><dt>BEST · R$250/mês</dt><dd data-savings="bestCost">R$ 1.500</dd></div>
+            <div><dt>Assinaturas do exemplo</dt><dd data-savings="manualCost">R$ 4.224</dd></div>
+            <div><dt>BEST · R$250/mês</dt><dd data-savings="bestCost">R$ 3.000</dd></div>
           </dl>
           <p class="savings-assumption">Exemplo: Calendly, Notion e Off2Class somam US$64/mês, com dólar hipotético de R$5,50. BEST: R$250/mês, sem descontos.</p>
         </div>
@@ -35,12 +35,13 @@
     <div class="retention-layout">
       <div class="retention-impact">
         <h3>Quanto te custa perder um aluno?</h3>
-        <p class="retention-total" data-savings="lostRevenue">-R$ 2.100</p>
-        <p>em mensalidades que deixam de entrar se uma vaga de R$350,00 por mês ficar vazia por <span data-retention-period>6 meses</span>.</p>
+        <p class="retention-total" data-savings="lostRevenue">-R$ 4.200</p>
+        <p>em mensalidades que deixam de entrar se uma vaga de R$350,00 por mês ficar vazia por <span data-retention-period>12 meses</span>.</p>
       </div>
       <div class="retention-context">
         <div class="retention-calendar" aria-label="Uma vaga vazia em cada mês da simulação">
           <span>Mês 1<b>Vaga vazia</b></span><span>Mês 2<b>Vaga vazia</b></span><span>Mês 3<b>Vaga vazia</b></span><span>Mês 4<b>Vaga vazia</b></span><span>Mês 5<b>Vaga vazia</b></span><span>Mês 6<b>Vaga vazia</b></span>
+          <span>Mês 7<b>Vaga vazia</b></span><span>Mês 8<b>Vaga vazia</b></span><span>Mês 9<b>Vaga vazia</b></span><span>Mês 10<b>Vaga vazia</b></span><span>Mês 11<b>Vaga vazia</b></span><span>Mês 12<b>Vaga vazia</b></span>
         </div>
         <p class="retention-action">Duas faltas seguidas. O BEST sinaliza. Você conversa com o aluno e oferece outro horário.</p>
       </div>
