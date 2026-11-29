@@ -1,4 +1,4 @@
-import { catalog, letters } from './catalog.js?v=4fe77213518b';
+import { catalog, letters } from './catalog.js?v=54f08f21bf02';
 const ns='http://www.w3.org/2000/svg';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const icon=name=>`<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-${name}"/></svg>`;
@@ -70,7 +70,7 @@ export function createOrbitMap(){
  window.addEventListener('pageshow',syncMotion);
  const mask=document.createElementNS(ns,'mask');mask.id='orbit-label-mask';mask.setAttribute('maskUnits','userSpaceOnUse');
  const maskBase=document.createElementNS(ns,'rect');maskBase.setAttribute('fill','white');mask.append(maskBase);svg.querySelector('defs').append(mask);
- const labels=[scene.querySelector('.orbit-eyebrow'),scene.querySelector('#orbit-title'),...field.querySelectorAll('.marker-copy'),scene.querySelector('.discovery-panel')];
+ const labels=[scene.querySelector('.orbit-eyebrow'),scene.querySelector('#orbit-title'),...field.querySelectorAll('.marker-copy'),scene.querySelector('.discovery-panel')].filter(Boolean);
  const gaps=labels.map(()=>{const rect=document.createElementNS(ns,'rect');rect.setAttribute('fill','black');mask.append(rect);return rect;});
  ringsHost.setAttribute('mask','url(#orbit-label-mask)');satellitesHost.setAttribute('mask','url(#orbit-label-mask)');
  for(let i=0;i<4;i++){
