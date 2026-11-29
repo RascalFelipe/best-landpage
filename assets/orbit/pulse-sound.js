@@ -4,24 +4,39 @@ export function mountPulseSound() {
   const disc = experience.querySelector('.launch-disc');
   let context, buffer, source, arrivalBuffer, arrivalSource, loading;
   const stop = () => { if (source) { source.stop(); source = null; } };
-  async function unlock() {
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContext) return;
-    context ||= new AudioContext();
-    try {
-      await context.resume();
-      loading ||= Promise.all([
-        ['/assets/orbit/audio/best-pulse.mp3', decoded => { buffer = decoded; }],
-        ['/assets/orbit/audio/best-arrival.mp3', decoded => { arrivalBuffer = decoded; }]
-      ].map(async ([url, save]) => {
+  function loadSounds() {
+    if (loading) return loading;
+    // Keep successful buffers and retry only failed requests on the next gesture.
+    loading = Promise.all([
+      ['/assets/orbit/audio/best-pulse.mp3', () => buffer, decoded => { buffer = decoded; }],
+      ['/assets/orbit/audio/best-arrival.mp3', () => arrivalBuffer, decoded => { arrivalBuffer = decoded; }]
+    ].map(async ([url, current, save]) => {
+      if (current()) return;
+      try {
         const response = await fetch(url);
         if (response.ok) save(await context.decodeAudioData(await response.arrayBuffer()));
-      }));
-      await loading;
-    } catch { /* Keep the visual experience available if audio is blocked. */ }
+      } catch { /* A later interaction can retry this asset. */ }
+    })).finally(() => { loading = null; });
+    return loading;
   }
-  document.addEventListener('pointerdown', unlock, {once:true, passive:true});
-  document.addEventListener('keydown', unlock, {once:true});
+  function unlock() {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext || document.hidden) return;
+    try {
+      context ||= new AudioContext();
+      // Resume inside every eligible gesture, including touch release/click.
+      // A blocked first attempt must not consume the only chance to enable sound.
+      if (context.state !== 'running') context.resume().catch(() => {});
+      // Do not wait for autoplay permission before fetching and decoding.
+      void loadSounds();
+    } catch { /* Keep the visual experience available if audio is unavailable. */ }
+  }
+  for (const type of ['pointerdown', 'pointerup', 'click', 'keydown']) {
+    document.addEventListener(type, unlock, {capture:true, passive:true});
+  }
+  // Prepare assets immediately after refresh; playback still respects autoplay.
+  unlock();
+  window.addEventListener('pageshow', unlock);
   function pulse(event) {
     if (event.target !== disc || event.animationName !== 'launch-breathe' || event.pseudoElement) return;
     if (experience.dataset.phase !== 'awaiting' || document.hidden || !buffer || context?.state !== 'running') return;
@@ -54,6 +69,6 @@ export function mountPulseSound() {
     playing.start();
   });
   experience.querySelector('[data-skip-experience]').addEventListener('click', stopArrival);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { stop(); stopArrival(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { stop(); stopArrival(); } else unlock(); });
   window.addEventListener('pagehide', () => { stop(); stopArrival(); });
 }
