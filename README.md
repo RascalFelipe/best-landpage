@@ -1,6 +1,6 @@
 # BEST landing page
 
-The approved Portuguese landing page for BEST, with the typing introduction, animated product cards, interactive system demo, story, feature comparisons, and planned updates.
+The approved Portuguese landing page for BEST, with the typing introduction, animated product cards, interactive system demo, story, loop-to-orbit feature explorer, and planned updates.
 
 ## Hosting
 
@@ -13,6 +13,7 @@ The page uses root-relative asset paths, so preview it at a server root, not und
 - `src/pages/circuito.html` and `src/pages/historia.html`: page sections and the story.
 - `src/hero_showcase.py`: current hero markup.
 - `src/hero_demo.py`: original hero and the interactive demo markup.
+- `src/pages/orbit-experience.html` and `assets/orbit/`: the loop, merge animation, orbit explorer, feature modals, and their isolated assets.
 - `assets/`: editable CSS and JavaScript, fonts, illustrations, and media.
 - `src/render_pages.py`: standard-library Python generator for the HTML pages.
 - `demo/`: prebuilt, browser-only product demo, using example data.
@@ -52,8 +53,16 @@ Follow BEST-System's own `AGENTS.md` and `docs/verification.md` when changing or
 2. Open the page at desktop and mobile widths; verify that there is no horizontal page overflow.
 3. Watch the introduction. “Várias plataformas.”, “Professor enrolado.”, and “Os sinais surgem.” type on separate lines. The fourth line pauses at “Alunos satisf”, erases “satisf”, and types “frustrados.” after “Alunos ”. The fifth line pauses at “Mais um aluno entr”, blinks the cursor, erases “entr”, and types “desistiu.”. All five lines clear, “Não perca mais tempo” and “Nem alunos.” type, and only then do the icons blend once into BEST. Also check Skip and reduced motion.
 4. Open the interactive demo, change portals, register the sample class, and inspect the result in the student portal. Close the modal with its button and Escape.
-5. Drag the savings slider in both directions, reverse mid-count, and check the one-month (10 h, R$ 60) and six-month (60 h, R$ 360) totals. Reduced motion should update immediately. Check navigation, feature comparisons, roadmap dragging, the contact modal, and the back-to-top control. Check browser errors and missing assets.
+5. Drag the savings slider in both directions, reverse mid-count, and check the one-month (10 h, R$ 60) and six-month (60 h, R$ 360) totals. Reduced motion should update immediately. Check navigation, orbit feature modals, roadmap dragging, the contact modal, and the back-to-top control. Check browser errors and missing assets.
 6. After updating `main`, verify the existing GitHub Pages deployment and the custom domain.
+
+### Loop-to-orbit integration checks
+
+Run `python -B tests/prepare_orbit_qa.py`, serve the repository root, and open `/_qa-orbit.html`. Run the checks at each supplied desktop and mobile width. The fixture uses reduced motion to verify section offsets, navigation, scroll locking, initially empty category checklists, all four modals, feature screenshots, discovery check marks, replay, and the skip destination. Remove the generated `_qa-orbit.html` and `_qa-orbit-page.html` before publishing; both are ignored by Git.
+
+Also check the regular page with motion enabled: the colored icons and text collapse into the teacher, the B invitation appears, and clicking B reveals the orbit explorer. The four letters stay fixed while small dots orbit. Visiting all four categories releases the page scroll; “Pular esta parte” always bypasses the experience and focuses the real planned-updates section. Discovery counts persist, but category completion starts empty on a new page load and resets on replay.
+
+The explorer sits outside the comic's sticky container. Its scroll lock retains the section's document offset, including layout changes in the story above it. Direct navigation to planned updates bypasses the animation. The existing hero, product-demo bundle, and savings module are separate from this experience.
 
 ## Current integration points
 

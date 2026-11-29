@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Landing orbit integration checks</title>
+<style>body{background:#222;color:#eee;font:14px system-ui}button,select{padding:10px}iframe{display:block;border:1px solid #555;margin-top:12px}pre{white-space:pre-wrap}</style>
+<h1>Landing orbit integration checks</h1>
+<p>Copy this file into the repository root temporarily. Generate /_qa-orbit-page.html from index.html with the reduced-motion shim in tests/prepare_orbit_qa.py. Neither QA page is shipped.</p>
+<select id="size"><option value="390,844">Mobile 390 × 844</option><option value="320,568">Small mobile 320 × 568</option><option value="1366,936">Desktop 1366 × 936</option></select>
+<button id="run">Run integration checks</button><pre id="result">Ready</pre><iframe title="Landing test viewport" width="390" height="844"></iframe>
+<script>
+const frame=document.querySelector('iframe'),result=document.querySelector('#result');
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function until(test,label){for(let i=0;i<160;i++){if(test())return;await wait(50)}throw Error('Timed out: '+label)}
+document.querySelector('#run').onclick=async()=>{
+ const checks=[];const ok=(value,label)=>{if(!value)throw Error(label);checks.push(label);result.textContent=checks.map(x=>'PASS '+x).join('\n')};
+ try{
+  const [width,height]=document.querySelector('#size').value.split(',').map(Number);frame.width=width;frame.height=height;
+  frame.src='/_qa-orbit-page.html?run='+Date.now();await new Promise(resolve=>frame.onload=resolve);
+  const w=frame.contentWindow,d=frame.contentDocument,$=s=>d.querySelector(s),$$=s=>[...d.querySelectorAll(s)];
+  await until(()=>$('.offer-areas button'),'module loaded');await d.fonts.ready;await wait(350);
+  ok($('.experience').dataset.phase==='idle'&&!d.documentElement.hasAttribute('data-orbit-locked'),'hero does not activate or lock the experience');
+  ok($('.experience-skip').hidden,'skip is hidden outside the experience');
+  ok($$('.teacher-loop').length===1&&!$('.unlock-console'),'old duplicate sections are removed');
+  ok($$('[data-area-check][data-complete="true"]').length===0,'checklist starts incomplete');
+  $('.mast-section-links a[href="#roadmap-title"]').click();await until(()=>$('#roadmap-title').getBoundingClientRect().top<300,'updates navigation');await wait(1200);
+  ok($('.experience').dataset.phase==='idle'&&!d.documentElement.hasAttribute('data-orbit-locked'),'direct updates navigation does not force an animation');
+  $('[data-explore]').click();await until(()=>$('.experience').dataset.phase==='awaiting','merge invitation');
+  ok(d.documentElement.hasAttribute('data-orbit-locked'),'merge locks the section at its document offset');
+  ok(Math.abs($('.loop-diagram').getBoundingClientRect().top+$('.loop-diagram').getBoundingClientRect().height/2-height/2)<3,'teacher is centered in the viewport');
+  ok(!$('.experience-skip').hidden,'skip is available at the animation checkpoint');
+  $('.best-launch').click();await until(()=>$('.experience').dataset.phase==='ready','orbit destination');await wait(100);
+  ok(Math.abs($('.experience').getBoundingClientRect().top)<3,'final scene stays at the landing section offset');
+  ok($$('[data-area-check][data-complete="true"]').length===0,'arrival does not auto-complete categories');
+  for(const [index,letter] of ['b','e','s','t'].entries()){
+   $('.orbit-marker[data-area="'+letter+'"]').click();await wait(40);
+   ok($('.offer-dialog').open,'opens '+letter.toUpperCase()+' modal');
+   ok($$('[data-area-check][data-complete="true"]').length===index+1,'marks only visited category '+letter.toUpperCase());
+   ok($('.offer-dialog').scrollWidth<=$('.offer-dialog').clientWidth+2,'modal fits '+width+'px viewport');
+   await until(()=>$('.screen-preview img').complete&&$('.screen-preview img').naturalWidth>0,'feature screenshot');
+   ok($('.offer-features .seen-mark:not([hidden]) svg'),'discovered feature uses a check mark');
+   if(letter==='b'){
+    const other=$('.offer-areas [data-letter="e"]');ok(other.dataset.visited==='false','unvisited category keeps its glow cue');
+    ok($('.offer-features').textContent.includes('Pagamentos'),'payments are included');
+    ok($('.screen-options').textContent.includes('Remarcação pelo aluno'),'student rescheduling is included');
+    $('.screen-preview').click();ok($('.screen-dialog').open,'screenshot lightbox opens');$('[data-close-screen]').click();
+   }
+   $('[data-back-orbits]').click();await wait(40);
+  }
+  ok(!d.documentElement.hasAttribute('data-orbit-locked')&&d.body.style.position!=='fixed','four categories release the page scroll');
+  $('[data-skip-experience]').click();await wait(1200);
+  ok(Math.abs($('#atualizacoes').getBoundingClientRect().top)<3,'skip reaches the real planned updates container');
+  ok(d.activeElement===$('#roadmap-title'),'skip moves keyboard focus to updates');
+  ok($('.experience-skip').hidden,'skip disappears after leaving the container');
+  $('[data-explore]').click();await wait(1200);$('[data-replay]').click();await until(()=>$('.experience').dataset.phase==='awaiting','replay');
+  ok($$('[data-area-check][data-complete="true"]').length===0,'replay resets the four-category checklist');
+  $('[data-skip-experience]').click();await wait(1200);
+  ok(!d.documentElement.hasAttribute('data-orbit-locked')&&Math.abs($('#atualizacoes').getBoundingClientRect().top)<3,'skip bypasses the animation gate');
+  ok(d.documentElement.scrollWidth<=width+1,'page has no horizontal overflow');
+  ok(!w.__qaErrors.length,'no application runtime errors: '+w.__qaErrors.join(' | '));
+  result.textContent+='\n\n'+checks.length+' checks passed at '+width+' × '+height;result.dataset.passed=String(checks.length);
+ }catch(error){result.textContent+='\nFAIL '+error.message;result.dataset.failed='true'}
+};
+</script></html>

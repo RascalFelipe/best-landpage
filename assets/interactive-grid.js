@@ -13,6 +13,7 @@
   let pending = null;
 
   for (const host of document.querySelectorAll(selectors)) {
+    if (host.closest('.best-orbit-experience')) continue;
     if (getComputedStyle(host).position === "static") host.classList.add("best-grid-static");
     host.classList.add("best-grid-host");
     const layer = document.createElement("div");

@@ -18,7 +18,7 @@
   const viewport = shadow.querySelector('.edition-scroll');
   const edition = shadow.querySelector('.edition-page');
   const summary = shadow.querySelector('.toc > summary');
-  const next = sequence.querySelector('#percurso');
+  const next = document.querySelector('#percurso');
   const nextTitle = next.querySelector('h2');
   const features = document.getElementById('desbloqueios');
   let distance = 0;
@@ -50,7 +50,7 @@
     // space above its heading plus the upper half of the first line.
     const headingInset = nextTitle.getBoundingClientRect().top - next.getBoundingClientRect().top;
     const lineHeight = parseFloat(getComputedStyle(nextTitle).lineHeight);
-    section.style.setProperty('--story-loop-peek', (headingInset + lineHeight / 2) + 'px');
+    if(next.offsetHeight) section.style.setProperty('--story-loop-peek', (headingInset + lineHeight / 2) + 'px');
     const height = viewport.clientHeight;
     if (!height) return;
     reader.style.setProperty('--story-window-height', height + 'px');
@@ -62,7 +62,7 @@
     // Keep later sections anchored if fonts, image dimensions, or a rotation
     // change the amount of story above them.
     const delta = distance + section.offsetHeight - oldLoopOffset;
-    if (delta && oldY >= top + oldLoopOffset - 1) {
+    if (delta && !document.documentElement.hasAttribute('data-orbit-locked') && oldY >= top + oldLoopOffset - 1) {
       window.scrollTo({ top: oldY + delta, behavior: 'instant' });
     }
     followPage();
