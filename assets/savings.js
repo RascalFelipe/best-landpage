@@ -38,7 +38,7 @@
   function draw() {
     const months = counter.months;
     const days = months * daysPerMonth;
-    const {external, best, saving} = comparison(months);
+    const {saving} = comparison(months);
     const label = slider.valueAsNumber === 1 ? "1 mês" : slider.valueAsNumber + " meses";
     cash.dataset.savingState = saving > 0 ? "positive" : saving < 0 ? "negative" : "neutral";
     section.querySelector("[data-cost-comparison]").textContent = saving > 0 ? "de economia potencial em " + label : saving < 0 ? "de custo adicional com o BEST em " + label : "de diferença neste cenário";
@@ -46,8 +46,6 @@
     values.money.textContent = (saving > 0 ? "+" : saving < 0 ? "−" : "") + money.format(Math.abs(saving));
     values.manualTime.textContent = duration(days * dailyManualMinutes);
     values.bestTime.textContent = duration(days * dailyBestMinutes);
-    values.manualCost.textContent = money.format(external);
-    values.bestCost.textContent = money.format(best);
     values.lostRevenue.textContent = "−" + money.format(months * studentMonthlyTuition);
 
   }

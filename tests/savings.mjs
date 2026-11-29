@@ -6,6 +6,8 @@ const markup = fs.readFileSync(new URL('../src/pages/economia.html', import.meta
 assert.match(markup, /max="12" value="12"/);
 assert.deepEqual([...markup.matchAll(/<span>Mês (\d+)<b>/g)].map(m=>Number(m[1])),Array.from({length:12},(_,i)=>i+1));
 const script = fs.readFileSync(new URL('../assets/savings.js', import.meta.url), 'utf8');
+assert.doesNotMatch(markup, /R\$\s*250|data-savings="(?:manualCost|bestCost)"|US\$64|Cenário ilustrativo/);
+assert.match(markup, /Economia estimada de cerca de 83% do tempo/);
 assert.doesNotMatch(markup, /savings-calculator|data-cost-input|data-cost-tool|A conta aberta/i);
 assert.doesNotMatch(script, /data-cost-input|data-cost-tool|data-cost-billing|data-monthly-tools/);
 const node = () => ({textContent:'',dataset:{},events:{},attributes:{},style:{setProperty(){}},
@@ -25,8 +27,6 @@ const money = key => Number(values[key].textContent.replace(/[^\d,−-]/g,'').re
 for(const [month,roundedHours] of [[1,17],[2,33],[3,50],[4,67],[5,83],[6,100],[7,117],[8,133],[9,150],[10,167],[11,183],[12,200]]) {
   slider.valueAsNumber=month;slider.events.input();
   assert.equal(money('money'),month*102);
-  assert.equal(money('manualCost'),month*352);
-  assert.equal(money('bestCost'),month*250);
   assert.equal(money('lostRevenue'),-month*350);
   assert.equal(values.hours.textContent,'−'+roundedHours);
   assert.equal(months.filter(m=>!m.hidden).length,month);
