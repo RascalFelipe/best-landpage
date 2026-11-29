@@ -1,4 +1,4 @@
-import { catalog, letters } from './catalog.js';
+import { catalog, letters } from './catalog.js?v=1e2344ed718c';
 const ns='http://www.w3.org/2000/svg';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const icon=name=>`<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-${name}"/></svg>`;

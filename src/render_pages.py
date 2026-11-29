@@ -1,5 +1,6 @@
 from hero_showcase import hero_showcase
 from hashlib import sha256
+import re
 from html import escape
 from pathlib import Path
 from hero_demo import HERO_SUBTITLE, hero_demo
@@ -7,6 +8,14 @@ from cyber_components import cyber_sections, metric
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT.parent
+# Version ES module dependencies too: HTML query strings do not invalidate imports.
+orbit_modules = sorted((OUT / 'assets' / 'orbit').glob('*.js'))
+import_pattern = re.compile(r"(from\s+['\"])(\./[^'\"?]+\.js)(?:\?v=[^'\"]+)?(['\"])")
+canonical = {p: import_pattern.sub(r'\1\2\3', p.read_text()) for p in orbit_modules}
+module_version = sha256(''.join(canonical.values()).encode()).hexdigest()[:12]
+for path, source in canonical.items():
+    path.write_text(import_pattern.sub(lambda m: f'{m[1]}{m[2]}?v={module_version}{m[3]}', source))
+
 PAGES = {
     "circuito": ("Circuito", "/circuito.html", "O loop do professor", "#percurso", "Um circuito para a próxima aula"),
 }

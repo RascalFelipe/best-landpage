@@ -1,6 +1,6 @@
-import { createFusionEnergy, TRAIL_LIFETIME } from './fusion-energy.js';
-import { createTextVortex } from './text-vortex.js';
-import { projectOrbit, captureOrbit } from './professor-loop.js';
+import { createFusionEnergy, TRAIL_LIFETIME } from './fusion-energy.js?v=1e2344ed718c';
+import { createTextVortex } from './text-vortex.js?v=1e2344ed718c';
+import { projectOrbit, captureOrbit } from './professor-loop.js?v=1e2344ed718c';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const clamp=n=>Math.max(0,Math.min(1,n));
 const smooth=n=>{const t=clamp(n);return t*t*(3-2*t);};
