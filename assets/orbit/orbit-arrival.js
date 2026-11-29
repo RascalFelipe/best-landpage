@@ -147,7 +147,7 @@ export function startOrbitArrival(map, loopOrbits, offers) {
       .to(motion,{progress:1,duration:2.25,ease:'power2.inOut',onUpdate:placeLight},.15)
       .to(light,{scale:.55,duration:.5,ease:'power2.in'},1.9)
       .to(light,{opacity:0,duration:.3},2.35);
-    const revealAt=2.3;
+    const revealAt=2.5;
     map.reveal(journey,revealAt);
     let revealSoundPlayed=false;
     // Advance by wall time, like the merge: a dropped frame cannot stretch the scroll hold.
