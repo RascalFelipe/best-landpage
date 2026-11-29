@@ -13,7 +13,8 @@
   const money = new Intl.NumberFormat("pt-BR", {style: "currency", currency: "BRL", maximumFractionDigits: 2, minimumFractionDigits: 0});
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const daysPerMonth = 20;
-  const dailyManualMinutes = 40, dailyBestMinutes = 10;
+  // Illustrative scenario including lesson preparation; not a measured performance claim.
+  const dailyManualMinutes = 60, dailyBestMinutes = 10;
   const monthlyBestCost = 250, studentMonthlyTuition = 420;
   const calendarMonths = section.querySelectorAll(".retention-calendar > span");
   const counter = {months: slider.valueAsNumber};
@@ -72,7 +73,7 @@
     const cost = costs();
     const {saving} = comparison(target, cost);
     const result = saving > 0 ? "de economia potencial" : saving < 0 ? "de custo adicional" : "de diferença";
-    slider.setAttribute("aria-valuetext", label + ", " + target * daysPerMonth * (dailyManualMinutes - dailyBestMinutes) / 60 + " horas potencialmente recuperadas; " + money.format(Math.abs(saving)) + " " + result + ".");
+    slider.setAttribute("aria-valuetext", label + ", " + duration(target * daysPerMonth * (dailyManualMinutes - dailyBestMinutes)) + " potencialmente recuperados; " + money.format(Math.abs(saving)) + " " + result + ".");
     slider.style.setProperty("--savings-fill", (target - slider.min) / (slider.max - slider.min) * 100 + "%");
     tools.forEach(tool => {
       const usd = Number(tool.dataset[billing.value === "annual" ? "annual" : "monthly"]);
