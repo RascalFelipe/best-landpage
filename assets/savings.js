@@ -10,7 +10,7 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const daysPerMonth = 20;
   const dailyManualMinutes = 40, dailyBestMinutes = 10;
-  const monthlyManualCost = 100, monthlyBestCost = 40;
+  const monthlyManualCost = 100, monthlyBestCost = 250;
   const studentMonthlyTuition = 420;
   const calendarMonths = section.querySelectorAll(".retention-calendar > span");
   const counter = {months: slider.valueAsNumber};
@@ -24,8 +24,9 @@
   function draw() {
     const months = counter.months;
     const days = months * daysPerMonth;
+    section.querySelector("[data-cost-comparison]").textContent = monthlyBestCost > monthlyManualCost ? "a mais no período com o BEST" : "a menos no período com o BEST";
     values.hours.textContent = Math.round(days * (dailyManualMinutes - dailyBestMinutes) / 60);
-    values.money.textContent = money.format(months * (monthlyManualCost - monthlyBestCost));
+    values.money.textContent = money.format(months * Math.abs(monthlyManualCost - monthlyBestCost));
     values.manualTime.textContent = duration(days * dailyManualMinutes);
     values.bestTime.textContent = duration(days * dailyBestMinutes);
     values.manualCost.textContent = money.format(months * monthlyManualCost);
@@ -40,7 +41,7 @@
     period.textContent = label;
     section.querySelector("[data-retention-period]").textContent = label;
     calendarMonths.forEach((month, index) => { month.hidden = index >= target; });
-    slider.setAttribute("aria-valuetext", label + ", " + target * daysPerMonth * (dailyManualMinutes - dailyBestMinutes) / 60 + " horas a menos e " + money.format(target * (monthlyManualCost - monthlyBestCost)) + " a menos em assinaturas externas. " + money.format(target * studentMonthlyTuition) + " em receita em risco com uma vaga vazia.");
+    slider.setAttribute("aria-valuetext", label + ", " + target * daysPerMonth * (dailyManualMinutes - dailyBestMinutes) / 60 + " horas a menos e " + money.format(target * Math.abs(monthlyManualCost - monthlyBestCost)) + (monthlyBestCost > monthlyManualCost ? " a mais" : " a menos") + " no período com o BEST. " + money.format(target * studentMonthlyTuition) + " em receita em risco com uma vaga vazia.");
     slider.style.setProperty("--savings-fill", (target - slider.min) / (slider.max - slider.min) * 100 + "%");
     if (window.gsap && animate && !reducedMotion.matches) {
       // Retarget the same displayed value, including when a drag reverses mid-count.
