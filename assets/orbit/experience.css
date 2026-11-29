@@ -311,3 +311,7 @@ html[data-orbit-locked] .back-to-top,body:has(.experience-skip:not([hidden])) .b
 .best-orbit-experience :is(button,a):focus-visible,.offer-dialog button:focus-visible{outline:2px solid #ffbd59;outline-offset:5px}
 #atualizacoes{scroll-margin-top:0}
 @media(max-width:600px){.best-orbit-experience .orbit-replay{left:1rem;font-size:.75rem;max-width:140px}.best-orbit-experience .orbit-replay .glyph{display:none}}
+
+/* Keep the orbiting invitation above the central portrait. */
+.experience[data-phase=awaiting] .single-orbit{z-index:20}
+.best-launch .launch-hint{z-index:2;text-shadow:0 1px 5px #1b191a}
