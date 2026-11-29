@@ -14,21 +14,46 @@
     </div>
     <div class="savings-results">
       <div class="savings-pair">
-        <div class="savings-metric">
-          <h3><strong><span data-savings="hours">60</span> h</strong> a menos de trabalho depois da aula</h3>
+        <div class="savings-metric savings-time">
+          <h3><strong><span data-savings="hours">−60</span> h</strong> de tempo perdido que você pode recuperar</h3>
           <dl>
             <div><dt>Rotina manual</dt><dd data-savings="manualTime">80 h</dd></div>
             <div><dt>Com o BEST</dt><dd data-savings="bestTime">20 h</dd></div>
           </dl>
+          <p class="savings-assumption">Exemplo: de 40 para 10 minutos de tarefas por dia, em 20 dias por mês.</p>
         </div>
-        <div class="savings-metric">
-          <h3><strong data-savings="money">R$ 900</strong> <span data-cost-comparison>a mais no período com o BEST</span></h3>
+        <div class="savings-metric savings-cash" data-saving-state="positive">
+          <h3><strong data-savings="money">+R$ 612</strong> <span data-cost-comparison>de economia potencial em 6 meses</span></h3>
           <dl>
-            <div><dt>Assinaturas externas · R$100/mês</dt><dd data-savings="manualCost">R$ 600</dd></div>
-            <div><dt>BEST · R$250/mês, sem descontos</dt><dd data-savings="bestCost">R$ 1.500</dd></div>
+            <div><dt>Ferramentas e taxas substituídas</dt><dd data-savings="manualCost">R$ 2.112</dd></div>
+            <div><dt>BEST · R$250/mês</dt><dd data-savings="bestCost">R$ 1.500</dd></div>
           </dl>
+          <p class="savings-assumption" data-savings-summary>Exemplo editável: R$352/mês em ferramentas − R$250/mês no BEST. Sem descontos no BEST.</p>
         </div>
       </div>
+    </div>
+    <div class="savings-calculator" aria-labelledby="costs-title">
+      <div class="costs-heading"><div><p class="savings-kicker">A conta aberta</p><h3 id="costs-title">Quanto suas ferramentas custam?</h3></div><p>Marque apenas assinaturas pagas que você deixaria de usar. O exemplo considera 1 professor; ajuste à sua realidade.</p></div>
+      <div class="costs-controls">
+        <label>Planos de referência<select data-cost-billing><option value="monthly">Pagamento mensal</option><option value="annual">Anual · equivalente por mês</option></select></label>
+        <label>Dólar da simulação (R$)<input data-cost-input="exchange" type="number" min="0.01" max="100" step="0.01" value="5.50" inputmode="decimal" aria-describedby="exchange-note"></label>
+        <p id="exchange-note">R$5,50 é uma hipótese, não a cotação atual. Use o câmbio efetivo da sua fatura, incluindo encargos cambiais.</p>
+      </div>
+      <div class="costs-tools">
+        <div class="cost-tool"><label><input type="checkbox" data-cost-tool="calendly" data-monthly="12" data-annual="10" checked><span><b>Calendly Standard</b><small>Agendamento · 1 usuário</small></span></label><div><output data-tool-price="calendly">R$ 66/mês</output><a href="https://calendly.com/pricing" target="_blank" rel="noopener noreferrer">Ver preço oficial ↗</a></div></div>
+        <div class="cost-tool"><label><input type="checkbox" data-cost-tool="notion" data-monthly="12" data-annual="10" checked><span><b>Notion Plus</b><small>Organização · 1 usuário</small></span></label><div><output data-tool-price="notion">R$ 66/mês</output><a href="https://www.notion.com/pricing" target="_blank" rel="noopener noreferrer">Ver preço oficial ↗</a></div></div>
+        <div class="cost-tool"><label><input type="checkbox" data-cost-tool="off2class" data-monthly="40" data-annual="24" checked><span><b>Off2Class</b><small>Aulas e atividades · até 5 alunos*</small></span></label><div><output data-tool-price="off2class">R$ 220/mês</output><a href="https://www.off2class.com/pricing/" target="_blank" rel="noopener noreferrer">Ver preço oficial ↗</a></div></div>
+      </div>
+      <p class="costs-billing-note" data-billing-note>Referências mensais: US$12 + US$12 + US$40*. Planos gratuitos e assinaturas mantidas não entram na economia.</p>
+      <div class="costs-quotes">
+        <label>Sponte · sua mensalidade (R$)<input data-cost-input="sponte" type="number" min="0" max="1000000" step="0.01" placeholder="Informe sua cotação" inputmode="decimal"><small>Preço por alunos e módulos. <a href="https://www.sponte.com.br/suporte" target="_blank" rel="noopener noreferrer">Sob consulta ↗</a></small></label>
+        <label>Canvas pago · mensalidade (R$)<input data-cost-input="canvas" type="number" min="0" max="1000000" step="0.01" placeholder="Informe sua cotação" inputmode="decimal"><small>Licença institucional sob consulta. <a href="https://www.instructure.com/products/canvas-tiers" target="_blank" rel="noopener noreferrer">Consultar ↗</a> · Canvas Lite é gratuito.</small></label>
+        <label>Taxas que você deixaria de pagar (R$/mês)<input data-cost-input="fees" type="number" min="0" max="1000000" step="0.01" placeholder="0,00" inputmode="decimal"><small>Não some taxas de Pix, cartão ou boleto que continuariam existindo.</small></label>
+        <label>Implantação futura evitada (R$, uma vez)<input data-cost-input="setup" type="number" min="0" max="1000000" step="0.01" placeholder="0,00" inputmode="decimal"><small>Somente uma proposta ainda não paga. Custos já pagos não são recuperados.</small></label>
+      </div>
+      <div class="costs-total"><span>Custo mensal selecionado</span><strong data-monthly-tools>R$ 352</strong><span>BEST, sem descontos</span><strong>R$ 250</strong></div>
+      <p class="costs-footnote">Sponte e Canvas pago só entram após você informar um valor; campos vazios não representam preço zero desses planos. Não conte o mesmo pacote duas vezes. Compare os recursos de que precisa e desmarque qualquer assinatura que vá manter. Tempo recuperado e receita em risco não são somados à economia de assinaturas.</p>
+      <details class="costs-sources"><summary>Fontes e premissas dos preços · consultadas em 29/11/2026</summary><p><a href="https://community.calendly.com/how-do-i-40/how-does-calendly-work-84" target="_blank" rel="noopener noreferrer">Calendly Standard</a>: US$12 no mensal ou US$10/mês no anual. <a href="https://www.notion.com/releases/2024-06-26" target="_blank" rel="noopener noreferrer">Notion Plus</a>: US$12 no mensal ou US$10/mês no anual.</p><p>* <a href="https://www.off2class.com/pricing/" target="_blank" rel="noopener noreferrer">Off2Class</a>: a partir de US$24/mês no anual, para 1 professor e até 5 alunos. A referência mensal de US$40 é calculada por US$24 ÷ 0,60, usando o <a href="https://help.off2class.com/subscription-management" target="_blank" rel="noopener noreferrer">desconto anual de 40% informado pelo fornecedor</a>; confirme o valor no checkout. Mais alunos ou professores alteram o preço.</p><p>Planos anuais aparecem pelo equivalente mensal, mas podem exigir pagamento antecipado. A simulação compara custos no período, não garante reembolso nem cancelamento imediato. <a href="https://www.instructure.com/press-release/instructure-announces-canvas-lite-new-free-course-tool-built-educators" target="_blank" rel="noopener noreferrer">Canvas Lite é gratuito</a>; Sponte e Canvas institucional dependem de proposta. Impostos e taxas só entram se incluídos no câmbio efetivo ou informados nos campos acima, sem duplicidade.</p></details>
     </div>
     <div class="retention-layout">
       <div class="retention-impact">
@@ -44,6 +69,6 @@
       </div>
 
     </div>
-    <p class="savings-note">Custos acumulados no período selecionado: assinaturas externas estimadas em R$100/mês e BEST a R$250/mês, sem descontos. O gasto com ferramentas externas varia conforme as assinaturas de cada professor. Exemplo ilustrativo com 20 dias de aula por mês. A simulação de receita considera um aluno com mensalidade de R$ 420 e uma vaga que permanece vazia durante o período selecionado. Os valores representam receita bruta. A permanência do aluno e o tempo economizado dependem de cada caso.</p>
+    <p class="savings-note">Simulação ilustrativa, não uma garantia de resultado. O tempo considera 20 dias de trabalho por mês. A receita em risco considera uma vaga de R$420/mês vazia durante o período selecionado, em receita bruta. A economia depende das assinaturas e taxas que você realmente cancelar; não pressupõe equivalência integral entre produtos.</p>
   </div>
 </section>
