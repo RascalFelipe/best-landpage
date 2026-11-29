@@ -2,7 +2,7 @@
 export function mountPulseSound() {
   const experience = document.querySelector('.best-orbit-experience');
   const disc = experience.querySelector('.launch-disc');
-  let context, buffer, source;
+  let context, buffer, source, arrivalBuffer, arrivalSource, loading;
   const stop = () => { if (source) { source.stop(); source = null; } };
   async function unlock() {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -10,11 +10,14 @@ export function mountPulseSound() {
     context ||= new AudioContext();
     try {
       await context.resume();
-      if (!buffer) {
-        const response = await fetch('/assets/orbit/audio/best-pulse.mp3');
-        if (!response.ok) return;
-        buffer = await context.decodeAudioData(await response.arrayBuffer());
-      }
+      loading ||= Promise.all([
+        ['/assets/orbit/audio/best-pulse.mp3', decoded => { buffer = decoded; }],
+        ['/assets/orbit/audio/best-arrival.mp3', decoded => { arrivalBuffer = decoded; }]
+      ].map(async ([url, save]) => {
+        const response = await fetch(url);
+        if (response.ok) save(await context.decodeAudioData(await response.arrayBuffer()));
+      }));
+      await loading;
     } catch { /* Keep the visual experience available if audio is blocked. */ }
   }
   document.addEventListener('pointerdown', unlock, {once:true, passive:true});
@@ -38,5 +41,19 @@ export function mountPulseSound() {
   disc.addEventListener('animationiteration', pulse);
   new MutationObserver(() => { if (experience.dataset.phase !== 'awaiting') stop(); })
     .observe(experience, {attributes:true, attributeFilter:['data-phase']});
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  const stopArrival = () => { if (arrivalSource) { arrivalSource.stop(); arrivalSource = null; } };
+  experience.addEventListener('orbit:reveal', () => {
+    if (document.hidden || !arrivalBuffer || context?.state !== 'running') return;
+    stopArrival();
+    const playing = context.createBufferSource(), gain = context.createGain();
+    arrivalSource = playing;
+    playing.buffer = arrivalBuffer;
+    gain.gain.value = .08;
+    playing.connect(gain).connect(context.destination);
+    playing.onended = () => { playing.disconnect(); gain.disconnect(); if (arrivalSource === playing) arrivalSource = null; };
+    playing.start();
+  });
+  experience.querySelector('[data-skip-experience]').addEventListener('click', stopArrival);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { stop(); stopArrival(); } });
+  window.addEventListener('pagehide', () => { stop(); stopArrival(); });
 }
