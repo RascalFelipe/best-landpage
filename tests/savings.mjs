@@ -25,7 +25,7 @@ for(const [month,roundedHours] of [[1,17],[2,33],[3,50],[4,67],[5,83],[6,100]]) 
   assert.equal(money('money'),month*102);
   assert.equal(money('manualCost'),month*352);
   assert.equal(money('bestCost'),month*250);
-  assert.equal(money('lostRevenue'),-month*420);
+  assert.equal(money('lostRevenue'),-month*350);
   assert.equal(values.hours.textContent,'−'+roundedHours);
   assert.equal(months.filter(m=>!m.hidden).length,month);
   assert.equal(nodes['.savings-cash'].dataset.savingState,'positive');

@@ -12,7 +12,7 @@
   const daysPerMonth = 20;
   // Illustrative scenario including lesson preparation; not a measured performance claim.
   const dailyManualMinutes = 60, dailyBestMinutes = 10;
-  const monthlyBestCost = 250, studentMonthlyTuition = 420;
+  const monthlyBestCost = 250, studentMonthlyTuition = 350;
   const calendarMonths = section.querySelectorAll(".retention-calendar > span");
   const counter = {months: slider.valueAsNumber};
   // Fixed illustrative paid-tool bundle; researched 2026-11-29.
