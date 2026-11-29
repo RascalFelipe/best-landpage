@@ -28,15 +28,17 @@ def product_card(kind, identity):
 
 def screenshot_card(kind, title, asset, priority):
     size = 'hs-feature' if priority else 'hs-support'
-    dimensions = {'agenda': (1440, 1050), 'track-forge-canvas': (1000, 528), 'alerta-saude': (1050, 582), 'feedback-turma': (1968, 1230), 'revisao-flashcards': (1732, 1083), 'equipes': (939, 931), 'plano-aluno': (1287, 848)}
+    dimensions = {'agenda-professor-20261129.jpg': (1440, 936), 'track-forge-canvas': (1000, 528), 'alerta-saude': (1050, 582), 'feedback-turma': (1968, 1230), 'revisao-flashcards': (1732, 1083), 'equipes': (939, 931), 'plano-aluno': (1287, 848)}
     width, height = dimensions[asset]
-    return f'<article class="hs-card hs-shot {size} hs-{kind}" data-moment="{kind}"><header><span>{title}</span><span class="hs-card-brand">BEST</span></header><img src="/assets/media/{asset}.webp" alt="{title} no sistema BEST" width="{width}" height="{height}" decoding="async" draggable="false"></article>'
+    filename = asset if '.' in asset else asset + '.webp'
+    return f'<article class="hs-card hs-shot {size} hs-{kind}" data-moment="{kind}"><header><span>{title}</span><span class="hs-card-brand">BEST</span></header><img src="/assets/media/{filename}" alt="{title} no sistema BEST" width="{width}" height="{height}" decoding="async" draggable="false"></article>'
 
 
 def hero_showcase():
     # Unequal widths, offsets and angles form one scattered canvas, not columns.
     cards = [
-        ('calendar', 'Calendário', 'agenda', True, -3, 4, -5, 540),
+        # Actual calendar components from BEST-System dev e2f3027, with example data.
+        ('calendar', 'Calendário', 'agenda-professor-20261129.jpg', True, -3, 4, -5, 540),
         ('awards', 'Conquistas', '', True, 77, 19, 5, 400),
         ('forge', 'Track Forge', 'track-forge-canvas', True, 5, 67, -4, 560),
         ('followup', 'Acompanhamento', 'alerta-saude', True, 68, 72, 4, 490),

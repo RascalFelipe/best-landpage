@@ -88,7 +88,12 @@
    const [,x,y,r,s]=logos[i],enter=1,converge=ramp(blendTime,i*55,900);
    const xx=mobile?x*w*.31:w*.218+x*Math.min(w*.128,195);
    const yy=mobile?h*.155+y*Math.min(h*.19,122):y*Math.min(h*.315,180);
-   const drift=0,curve=Math.sin(converge*Math.PI)*(mobile?26:43);
+   // Each logo has its own gentle hop and rest. The existing convergence factor
+   // eases this movement into the merge without a separate animation loop.
+   const bouncePhase=(t/(2400+(i%4)*230)+i*.137)%1;
+   const hop=Math.sin(Math.PI*Math.min(bouncePhase/.62,1))**2;
+   const drift=-(mobile?5:8)*(1+(i%3)*.14)*hop;
+   const curve=Math.sin(converge*Math.PI)*(mobile?26:43);
    el.style.transform=`translate(-50%,-50%) translate(${xx*(1-converge)+curve*(i%2?1:-1)}px,${(yy+drift+(1-enter)*25)*(1-converge)-curve}px) rotate(${r*(1-converge)}deg) scale(${s*(.82+.18*enter)*(1-.94*converge)})`;
    el.style.opacity=enter*(1-ramp(converge,.74,.26));
   });
