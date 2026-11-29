@@ -18,7 +18,6 @@ export function startOrbitArrival(map, loopOrbits, offers) {
   const photo=loop.querySelector('.loop-portrait > img'), happy=loop.querySelector('.happy-portrait');
   const experience=document.querySelector('.experience'),section=map.scene;
   const holder=experience.querySelector('.loop-hold'),launch=experience.querySelector('.best-launch');
-  const replayer=document.querySelector('[data-replay]');
   const skip=document.querySelector('[data-skip-experience]'),nextSection=document.querySelector('#atualizacoes');
   const transit=document.querySelector('.transit-layer'),light=transit.querySelector('.journey-light');
   const layer=document.querySelector('.flight-layer'), sprites=layer.querySelector('.flight-sprites');
@@ -112,12 +111,11 @@ export function startOrbitArrival(map, loopOrbits, offers) {
     gsap.set(section,{autoAlpha:1,y:0});map.showInstant();
     setPhase('ready');section.inert=false;section.removeAttribute('aria-hidden');
     holder.inert=true;holder.setAttribute('aria-hidden','true');
-    document.querySelector('.orbit-replay').hidden=false;
     nextSection.hidden=false;
     release(destinationY);instant(destinationY);section.scrollTop=0;holdExploration();alignExploration();requestAnimationFrame(alignExploration);section.querySelector('#orbit-title').focus({preventScroll:true});syncSkip();
     if(offers.complete)experience.dataset.exploration='complete';
     if(skipped)experience.dataset.exploration='skipped';
-    status.textContent='Você está no centro. Explore as quatro letras para continuar ou use Pular esta parte.';
+    status.textContent='Você está no centro. Explore as quatro letras para continuar ou use Pular.';
   }
   function travel(){
     if(phase!=='awaiting')return;
@@ -329,11 +327,9 @@ export function startOrbitArrival(map, loopOrbits, offers) {
     gsap.set(holder,{clearProps:'transform,opacity'});gsap.set(launch,{clearProps:'opacity'});gsap.set('.launch-hint',{clearProps:'opacity'});
     launch.disabled=true;section.style.top='0px';
     section.inert=true;section.setAttribute('aria-hidden','true');gsap.set(section,{autoAlpha:0});
-    document.querySelector('.orbit-replay').hidden=true;
     // The real updates section always remains in document order.
     portrait(false);delete loop.dataset.fusion;instant(arrivalY());
   }
-  replayer.addEventListener('click',()=>{if(phase==='ready'){resetExperience();begin();}});
   reduced.addEventListener('change',()=>{if(!reduced.matches)return;if(phase==='swirl')invite();else if(phase==='travelling')finishJourney();});
   window.addEventListener('pagehide',()=>{clearMerge();cancelAnimationFrame(travelFrame);journey?.kill();release();});
   window.addEventListener('pageshow',e=>{if(!e.persisted)return;if(phase!=='ready')resetExperience();else holdExploration();});
