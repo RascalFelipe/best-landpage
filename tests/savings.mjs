@@ -8,6 +8,8 @@ assert.deepEqual([...markup.matchAll(/<span>Mês (\d+)<b>/g)].map(m=>Number(m[1]
 const script = fs.readFileSync(new URL('../assets/savings.js', import.meta.url), 'utf8');
 assert.doesNotMatch(markup, /R\$\s*250|data-savings="(?:manualCost|bestCost)"|US\$64|Cenário ilustrativo/);
 assert.match(markup, /Economia estimada de cerca de 83% do tempo/);
+assert.doesNotMatch(markup, /Rotina manual|data-savings="(?:manualTime|bestTime)"/);
+assert.match(markup, /Economia estimada com assinaturas de ferramentas e planos de aula/);
 assert.doesNotMatch(markup, /savings-calculator|data-cost-input|data-cost-tool|A conta aberta/i);
 assert.doesNotMatch(script, /data-cost-input|data-cost-tool|data-cost-billing|data-monthly-tools/);
 const node = () => ({textContent:'',dataset:{},events:{},attributes:{},style:{setProperty(){}},
@@ -32,11 +34,7 @@ for(const [month,roundedHours] of [[1,17],[2,33],[3,50],[4,67],[5,83],[6,100],[7
   assert.equal(months.filter(m=>!m.hidden).length,month);
   assert.equal(nodes['.savings-cash'].dataset.savingState,'positive');
 }
-assert.equal(values.manualTime.textContent,'240 h');
-assert.equal(values.bestTime.textContent,'40 h');
 slider.valueAsNumber=1;events.pageshow();
-assert.equal(values.manualTime.textContent,'20 h');
-assert.equal(values.bestTime.textContent,'3 h 20 min');
 assert.match(slider.attributes['aria-valuetext'],/16 h 40 min/);
 assert.equal(money('money'),102);
 // Exercise the animated slider path without depending on removed form controls.

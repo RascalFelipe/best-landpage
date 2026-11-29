@@ -44,8 +44,6 @@
     section.querySelector("[data-cost-comparison]").textContent = saving > 0 ? "de economia potencial em " + label : saving < 0 ? "de custo adicional com o BEST em " + label : "de diferença neste cenário";
     values.hours.textContent = "−" + Math.round(days * (dailyManualMinutes - dailyBestMinutes) / 60);
     values.money.textContent = (saving > 0 ? "+" : saving < 0 ? "−" : "") + money.format(Math.abs(saving));
-    values.manualTime.textContent = duration(days * dailyManualMinutes);
-    values.bestTime.textContent = duration(days * dailyBestMinutes);
     values.lostRevenue.textContent = "−" + money.format(months * studentMonthlyTuition);
 
   }
