@@ -1,5 +1,5 @@
 // Staged word streams with React Bits WarpText's swirl/refraction shader.
-import { createWarpRenderer } from './warp-text-renderer.js?v=1e2344ed718c';
+import { createWarpRenderer } from './warp-text-renderer.js?v=4fe77213518b';
 const clamp = value => Math.max(0, Math.min(1, value));
 const smooth = value => { const t = clamp(value); return t * t * (3 - 2 * t); };
 const typeProperties = ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'fontStretch', 'fontVariant', 'letterSpacing', 'color', 'textTransform', 'textDecoration'];

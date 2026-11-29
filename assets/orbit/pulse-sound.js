@@ -25,7 +25,7 @@ export function mountPulseSound() {
     // Keep successful buffers and retry only failed requests on the next gesture.
     loading = Promise.all([
       ['/assets/orbit/audio/best-pulse.mp3', () => buffer, decoded => { buffer = decoded; }],
-      ['/assets/orbit/audio/best-arrival.mp3', () => arrivalBuffer, decoded => { arrivalBuffer = decoded; }]
+      ['/assets/orbit/audio/best-arrival.mp3?v=7d92eb3afced', () => arrivalBuffer, decoded => { arrivalBuffer = decoded; }]
     ].map(async ([url, current, save]) => {
       if (current()) return;
       try {
