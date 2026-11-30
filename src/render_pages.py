@@ -140,8 +140,8 @@ for key, (label, _, _, _, description) in PAGES.items():
     if key != "desbloqueios":
         styles.append(key)
     if key == "circuito":
-        styles.extend(["hero-demo", "hero-award", "hero-features", "best-story", "interactive-grid", "orbit/experience"])
-    style_urls = [versioned_asset(f"{sheet}.css") if sheet in ("circuito", "unlock", "best-story", "hero-demo", "hero-features", "interactive-grid", "orbit/experience") else f"/assets/{sheet}.css" for sheet in styles]
+        styles.extend(["hero-demo", "hero-award", "hero-features", "best-story", "section-grain", "orbit/experience"])
+    style_urls = [versioned_asset(f"{sheet}.css") if sheet in ("circuito", "unlock", "best-story", "hero-demo", "hero-features", "section-grain", "orbit/experience") else f"/assets/{sheet}.css" for sheet in styles]
     style = "".join(f'<link rel="stylesheet" href="{url}">' for url in style_urls)
     scripts = ['vendor/gsap.min','common']
     if key in ("ritmo", "pulso", "modulo"):
@@ -151,10 +151,10 @@ for key, (label, _, _, _, description) in PAGES.items():
         if key != "circuito":
             scripts.append("route")
     if key == "circuito":
-        scripts.extend(["hero-features", "hero-demo", "demo-topic", "best-story", "quadrinhos/leitura", "roadmap", "interactive-grid"])
+        scripts.extend(["hero-features", "hero-demo", "demo-topic", "best-story", "quadrinhos/leitura", "roadmap"])
     if key not in ("circuito","desbloqueios"):
         scripts.append(key)
-    script_urls = [versioned_asset(f"{script}.js") if has_unlock and script in ("common", "signal", "roadmap", "best-story", "quadrinhos/leitura", "professor-loop", "hero-demo", "hero-features", "interactive-grid") else f"/assets/{script}.js" for script in scripts]
+    script_urls = [versioned_asset(f"{script}.js") if has_unlock and script in ("common", "signal", "roadmap", "best-story", "quadrinhos/leitura", "professor-loop", "hero-demo", "hero-features") else f"/assets/{script}.js" for script in scripts]
     tags = ''.join(f'<script src="{url}" defer></script>' for url in script_urls)
     if key == "circuito":
         tags += f'<script type="module" src="{versioned_asset("orbit/orbit-demo.js")}"></script>'

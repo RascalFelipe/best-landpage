@@ -11,15 +11,6 @@
   border-bottom: 1px solid #524539;
   background: radial-gradient(ellipse at 74% 52%, #6e4a2020, transparent 45%), #141313;
 }
-.teacher-loop::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  content: "";
-  pointer-events: none;
-  opacity: .15;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.2' filter='url(%23n)'/%3E%3C/svg%3E");
-}
 .loop-inner {
   display: grid;
   grid-template-columns: minmax(0, .77fr) minmax(0, 1.23fr);
