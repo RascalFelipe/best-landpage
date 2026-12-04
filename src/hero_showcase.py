@@ -54,7 +54,8 @@ def hero_showcase():
     gallery = ''.join(previews)
     description = HERO_SUBTITLE.replace('ensinar.', '<strong class="hs-teach">ensinar</strong>.')
     return f'''{symbols()}<section class="feature-hero hs-hero" id="aula" aria-labelledby="circuito-title">
-    <div class="hs-opening" hidden aria-label="Introdução BEST"><div class="hs-opening-halo"></div>
+    <div class="hs-opening" hidden role="region" aria-label="Introdução BEST"><div class="hs-opening-stage">
+      <div class="hs-opening-halo" aria-hidden="true"></div>
       <div class="hs-opening-headline" role="group" aria-label="Várias plataformas. Professor enrolado. Os sinais surgem. Alunos frustrados. Mais um aluno desistiu.">
         <span data-type-delay="100">Várias plataformas.</span>
         <span data-type-delay="244">Professor enrolado.</span>
@@ -62,8 +63,14 @@ def hero_showcase():
         <span><span data-type-delay="146">Alunos </span><span class="hs-joining" data-type-delay="116" data-key-ms="67.5" data-erase-after="980">satisf</span><span class="hs-loss" data-type-delay="130" data-key-ms="85">frustrados.</span></span>
         <span><span data-type-delay="350">Mais um aluno </span><span class="hs-joining" data-type-delay="116" data-key-ms="67.5" data-erase-after="980">entr</span><span class="hs-loss" data-type-delay="130" data-key-ms="85">desistiu.</span></span>
       </div>
-      <div class="hs-opening-logos" aria-hidden="true"></div><div class="hs-opening-dot" aria-hidden="true"></div><button class="hs-opening-skip" type="button">Pular introdução</button>
-    </div>
+      <canvas class="hs-opening-trails" aria-hidden="true"></canvas>
+      <div class="hs-opening-logos" aria-hidden="true"></div>
+      <div class="hs-opening-hole" aria-hidden="true"></div>
+      <div class="hs-opening-flash" aria-hidden="true"></div>
+      <div class="hs-opening-wave" aria-hidden="true"></div>
+      <span class="wordmark hs-opening-wordmark" aria-hidden="true"><b>B</b>EST</span>
+      <button class="hs-opening-skip" type="button">Pular introdução</button>
+    </div></div>
     <div class="hs-copy"><h1 id="circuito-title">Hoje você é <span class="hs-role-teacher">professor</span>,<br><span class="hs-role-admin">secretaria</span> e <span class="hs-role-admin">financeiro</span><br><em>ao mesmo tempo!</em></h1>
     <p>{description}</p><div class="hs-ctas"><button type="button" data-book>Quero usar o sistema</button><!-- <button type="button" class="hs-try" data-open-demo aria-haspopup="dialog">Experimentar o sistema</button> --></div></div>
     <div class="hs-gallery" aria-label="O BEST em ação">
