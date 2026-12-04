@@ -89,7 +89,7 @@
   document.addEventListener('visibilitychange', updateMotion);
   hero.addEventListener('best-intro-complete', updateMotion);
 
-  opener.addEventListener('click', () => {
+  opener?.addEventListener('click', () => {
     scrollBeforeOpen = window.scrollY;
     const frame = document.createElement('iframe');
     frame.title = 'Sistema BEST interativo com dados de exemplo';
@@ -108,7 +108,7 @@
   dialog.addEventListener('close', () => {
     mount.replaceChildren();
     updateMotion();
-    opener.focus({ preventScroll: true });
+    opener?.focus({ preventScroll: true });
     window.scrollTo({ top: scrollBeforeOpen, behavior: 'instant' });
   });
   window.addEventListener('message', event => {
