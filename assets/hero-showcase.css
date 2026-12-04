@@ -78,9 +78,10 @@ html:has(.hs-demo-dialog[open]){overflow:hidden}
 .hs-opening-headline>span:last-child{margin-top:.25em}
 .hs-opening-headline [data-type-delay]{white-space:pre}
 .hs-joining{color:#79d89c}.hs-loss{color:#ff796d}
-.hs-opening-trails,.hs-opening-logos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hs-opening-night,.hs-opening-logos{position:absolute;inset:0;pointer-events:none}
+.hs-opening-night{background:#000;opacity:0}
 .hs-opening-tile{position:absolute;left:50%;top:50%;width:clamp(44px,5.7vw,95px);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 12px 10px #0007)}
-.hs-opening-hole,.hs-opening-flash,.hs-opening-wave,.hs-opening-wordmark {
+.hs-opening-hole,.hs-opening-wordmark,.hs-opening-lens {
   position: absolute;
   left: 50%;
   top: 50%;
@@ -89,32 +90,28 @@ html:has(.hs-demo-dialog[open]){overflow:hidden}
   pointer-events: none;
 }
 .hs-opening-hole {
-  width: min(92%, 96svh, 47rem);
-  aspect-ratio: 1152 / 540;
-  background: url("opening/black-hole.webp") center / contain no-repeat;
+  aspect-ratio: 1920 / 896;
+  background: #000 url("opening/lensed-disk.webp") center / 100% 100% no-repeat;
+  isolation: isolate;
+  mix-blend-mode: screen;
 }
-.hs-opening-flash {
-  width: 12px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #fff4dc;
-  box-shadow: 0 0 8px 3px #ffd79c, 0 0 25px 7px #ffbd5966;
-}
-.hs-opening-wave {
-  width: min(72%, 34rem);
-  aspect-ratio: 1;
-  border: 1px solid #ffcc85;
-  border-radius: 50%;
-  box-shadow: 0 0 12px #ffbd5920, inset 0 0 10px #ffbd5920;
+.hs-opening-hole i {
+  position: absolute;
+  inset: 0;
+  background: url("opening/disk-flow.webp") no-repeat;
+  background-size: 400% 400%;
+  mix-blend-mode: screen;
 }
 .hs-opening-wordmark {
   color: var(--light);
-  font-size: clamp(4.75rem, 13vw, 10rem);
-  letter-spacing: -.035em;
+  font-size: clamp(4rem, min(23vw, 42svh), 21rem);
+  letter-spacing: -.045em;
   line-height: 1;
   white-space: nowrap;
 }
 .hs-opening-wordmark b { color: var(--gold); font-weight: inherit; }
+.hs-opening-lens { aspect-ratio: 1; height: auto; }
+@media(max-width:650px) and (orientation:portrait){.hs-opening-wordmark{font-size:32vw}}
 .hs-opening-skip{position:absolute;z-index:3;right:28px;bottom:max(18px,env(safe-area-inset-bottom));min-height:44px;padding:10px 14px;background:#1b191a;color:#c5bfc0;border:1px solid #62574a;border-radius:8px;font-size:14px;cursor:pointer}
 .hs-intro-active>.hs-copy,.hs-intro-active>.hs-gallery{opacity:var(--intro-reveal,0)}
 .hs-intro-active>.hs-copy{clip-path:circle(calc(var(--intro-reveal,0)*150%) at 50% 50%)}

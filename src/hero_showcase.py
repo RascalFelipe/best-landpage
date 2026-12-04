@@ -63,12 +63,11 @@ def hero_showcase():
         <span><span data-type-delay="146">Alunos </span><span class="hs-joining" data-type-delay="116" data-key-ms="67.5" data-erase-after="980">satisf</span><span class="hs-loss" data-type-delay="130" data-key-ms="85">frustrados.</span></span>
         <span><span data-type-delay="350">Mais um aluno </span><span class="hs-joining" data-type-delay="116" data-key-ms="67.5" data-erase-after="980">entr</span><span class="hs-loss" data-type-delay="130" data-key-ms="85">desistiu.</span></span>
       </div>
-      <canvas class="hs-opening-trails" aria-hidden="true"></canvas>
+      <div class="hs-opening-night" aria-hidden="true"></div>
+      <div class="hs-opening-hole" aria-hidden="true"><i></i><i></i></div>
       <div class="hs-opening-logos" aria-hidden="true"></div>
-      <div class="hs-opening-hole" aria-hidden="true"></div>
-      <div class="hs-opening-flash" aria-hidden="true"></div>
-      <div class="hs-opening-wave" aria-hidden="true"></div>
       <span class="wordmark hs-opening-wordmark" aria-hidden="true"><b>B</b>EST</span>
+      <canvas class="hs-opening-lens" aria-hidden="true"></canvas>
       <button class="hs-opening-skip" type="button">Pular introdução</button>
     </div></div>
     <div class="hs-copy"><h1 id="circuito-title">Hoje você é <span class="hs-role-teacher">professor</span>,<br><span class="hs-role-admin">secretaria</span> e <span class="hs-role-admin">financeiro</span><br><em>ao mesmo tempo!</em></h1>

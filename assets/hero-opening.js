@@ -10,11 +10,9 @@
   const stage = scene.querySelector('.hs-opening-stage');
   const headline = scene.querySelector('.hs-opening-headline');
   const hole = scene.querySelector('.hs-opening-hole');
-  const flash = scene.querySelector('.hs-opening-flash');
-  const wave = scene.querySelector('.hs-opening-wave');
+  const night = scene.querySelector('.hs-opening-night');
+  const lens = scene.querySelector('.hs-opening-lens');
   const wordmark = scene.querySelector('.hs-opening-wordmark');
-  const canvas = scene.querySelector('.hs-opening-trails');
-  const trails = canvas.getContext('2d');
   const copy = hero.querySelector('.hs-copy');
   const gallery = hero.querySelector('.hs-gallery');
   hero.classList.add('hs-intro-active');
@@ -103,64 +101,75 @@
     field.append(image);
     return {
       image, x, y, tilt, size, index,
-      delay: 390 + ((index * 7) % logos.length) * 105,
-      duration: 2750 + (index % 3) * 120,
-      turns: .80 + (index % 4) * .055
+      delay: 110 + ((index * 7) % logos.length) * 108,
+      duration: 2380 + (index % 3) * 160,
+      turn: Math.PI * (1.32 + (index % 4) * .19)
     };
   });
 
-  let width, height, aspect, compact;
+  const releaseAt = 4670, revealAt = 7100, endAt = 8000;
+  const tilt = -.229;
+  const cosTilt = Math.cos(tilt), sinTilt = Math.sin(tilt);
+  const gas = Array.from(hole.children);
+  let width = 0, height = 0, baseRadius = 0, compact = false;
+  let markWidth, markHeight, markStyle, typePixels;
+
   function measure() {
     width = stage.clientWidth;
     height = stage.clientHeight;
     if (!width || !height) return;
     compact = width <= 650 && matchMedia('(orientation: portrait)').matches;
-    aspect = Math.min(1.45, height / width * .92);
+    baseRadius = Math.min(width * (compact ? .119 : .079), height * .155);
+    hole.style.width = (12 * baseRadius) + 'px';
+    markWidth = wordmark.offsetWidth;
+    markHeight = wordmark.offsetHeight;
+    markStyle = getComputedStyle(wordmark);
+    typePixels = null;
     for (const tile of tiles) {
+      tile.entry = camera(tile.delay);
       tile.startX = compact ? tile.x * width * .31 : width * .218 + tile.x * Math.min(width * .128, 195);
       tile.startY = compact ? height * .165 + tile.y * Math.min(height * .17, 122) : tile.y * Math.min(height * .315, 180);
     }
-    if (trails) {
-      const density = Math.min(devicePixelRatio || 1, 1.5, 1600 / width);
-      canvas.width = Math.round(width * density);
-      canvas.height = Math.round(height * density);
-      trails.setTransform(canvas.width / width, 0, 0, canvas.height / height, canvas.width / 2, canvas.height / 2);
-    }
   }
 
-  // Work in a projected orbit, starting at the actual position of each floating logo.
-  function orbit(x, y, turns, fraction) {
-    const angle = 2 * Math.PI * turns * (.16 * fraction + .84 * fraction * fraction);
-    const radius = 1 - fraction ** 1.65;
-    const cos = Math.cos(angle), sin = Math.sin(angle);
+  // The camera accelerates through a point just above the near edge of the tilted disk.
+  function camera(time) {
+    const travel = progress(time, 0, releaseAt);
+    const dive = progress(time, 2700, releaseAt - 2700);
+    const zoom = .90 / Math.max(.025, 1 - .51 * travel - .48 * dive * dive);
+    const radius = baseRadius * zoom;
     return {
-      x: radius * (x * cos - y / aspect * sin),
-      y: radius * (x * aspect * sin + y * cos)
+      zoom, radius,
+      x: -.055 * width * (1 - ramp(time, 400, 3500)) - .06 * radius,
+      y: height * .042 * (1 - travel) + .42 * radius
     };
   }
 
-  function drawTrail(tile, y, fraction, tip) {
-    const tail = fraction * .84;
-    const start = orbit(tile.startX, y, tile.turns, tail);
-    const gradient = trails.createLinearGradient(start.x, start.y, tip.x, tip.y);
-    gradient.addColorStop(0, 'rgba(255,189,89,0)');
-    gradient.addColorStop(1, 'rgba(255,211,148,' + (.12 + .4 * fraction) + ')');
-    trails.strokeStyle = gradient;
-    trails.lineWidth = .65 + .7 * fraction;
-    trails.beginPath();
-    trails.moveTo(start.x, start.y);
-    for (let step = 1; step <= 10; step++) {
-      const point = orbit(tile.startX, y, tile.turns, tail + (fraction - tail) * step / 10);
-      trails.lineTo(point.x, point.y);
+  function drawDisk(time, view) {
+    night.style.opacity = ramp(time, -240, 620);
+    hole.style.opacity = ramp(time, -140, 840) * (1 - ramp(time, 4430, 220));
+    hole.style.transform = `translate(${view.x}px, ${view.y}px) rotate(${tilt}rad) scale(${view.zoom})`;
+    // Crossfade adjacent positions on the periodic 4 × 4 sheet of moving emissive gas.
+    const phase = Math.max(0, time) * 16 / 2260;
+    const frame = Math.floor(phase);
+    for (let i = 0; i < gas.length; i++) {
+      const cell = (frame + i) % 16;
+      gas[i].style.backgroundPosition = ((cell % 4) * 100 / 3) + '% ' + (Math.floor(cell / 4) * 100 / 3) + '%';
+      gas[i].style.opacity = (i ? phase - frame : 1 - (phase - frame)) * .83;
     }
-    trails.stroke();
   }
 
-  function drawTiles(time, elapsed) {
-    if (trails && elapsed > 0) trails.clearRect(-width / 2, -height / 2, width, height);
+  function fitToStage(position, extent, margin) {
+    const limit = extent / 2 - margin;
+    const knee = Math.max(8, limit * .19);
+    const excess = Math.abs(position) - (limit - knee);
+    return excess <= 0 ? position : Math.sign(position) * (limit - knee + knee * Math.tanh(excess / knee));
+  }
+
+  function drawTiles(time, elapsed, view) {
     for (const tile of tiles) {
-      const fraction = progress(elapsed, tile.delay, tile.duration);
-      if (fraction === 1) {
+      const t = progress(elapsed, tile.delay, tile.duration);
+      if (t >= 1) {
         tile.image.style.opacity = 0;
         continue;
       }
@@ -168,38 +177,165 @@
       const phase = (floatTime / (2400 + (tile.index % 4) * 230) + tile.index * .137) % 1;
       const hop = Math.sin(Math.PI * Math.min(phase / .62, 1)) ** 2;
       const y = tile.startY - (compact ? 5 : 8) * (1 + (tile.index % 3) * .14) * hop;
-      const point = orbit(tile.startX, y, tile.turns, fraction);
-      if (trails && fraction > .02) drawTrail(tile, y, fraction, point);
-      const angle = tile.tilt + 210 * fraction * fraction;
-      const size = tile.size * (1 - .97 * fraction ** 1.45);
-      tile.image.style.transform = `translate(-50%, -50%) translate(${point.x}px, ${point.y}px) rotate(${angle}deg) scale(${size})`;
-      tile.image.style.opacity = 1 - ramp(fraction, .90, .10);
+      if (t === 0) {
+        tile.image.style.transform = `translate(-50%, -50%) translate(${tile.startX}px, ${y}px) rotate(${tile.tilt}deg) scale(${tile.size})`;
+        tile.image.style.opacity = 1;
+        continue;
+      }
+
+      const entry = tile.entry;
+      const dx = tile.startX - entry.x, dy = y - entry.y;
+      const localX = dx * cosTilt + dy * sinTilt;
+      const localY = (dy * cosTilt - dx * sinTilt) / .82;
+      const angle = Math.atan2(localY, localX) + tile.turn * (.15 * t + .85 * t * t);
+      const distance = Math.hypot(localX, localY);
+      const ellipse = .82 - .56 * ease(t);
+      const radius = distance * (1 - t ** 1.64) * (view.zoom / entry.zoom) ** .65
+        + baseRadius * (.65 * Math.sin(Math.PI * t) + .19 * t);
+      const ox = radius * Math.cos(angle), oy = radius * Math.sin(angle) * ellipse;
+      const margin = Math.min(compact ? width * .072 : width * .037, 50) * (1 - .65 * t);
+      const x = fitToStage(view.x + ox * cosTilt - oy * sinTilt, width, margin);
+      const yy = fitToStage(view.y + ox * sinTilt + oy * cosTilt, height, margin);
+      const tangent = Math.atan2(ellipse * Math.cos(angle), -Math.sin(angle)) + tilt;
+      const tide = ramp(t, .30, .65);
+      const scale = tile.size * (1 - .89 * t ** 1.65);
+      // Stretch along the local velocity. The second rotation preserves the icon's early orientation.
+      const rotation = tile.tilt * Math.PI / 180 + .64 * Math.sin(Math.PI * t) + t;
+      tile.image.style.transform = `translate(-50%, -50%) translate(${x}px, ${yy}px) rotate(${tangent}rad) scale(${scale * (1 + 1.65 * tide)}, ${scale * (1 - .70 * tide)}) rotate(${rotation - tangent}rad)`;
+      // The far side is veiled by the disk. Material disappears as it crosses the apparent horizon.
+      const depth = .5 + .5 * Math.sin(angle);
+      const rim = Math.hypot(ox, oy) / view.radius;
+      const occultation = ramp(t, .42, .38) * (1 - ramp(rim, .69, .42));
+      tile.image.style.opacity = (1 - occultation) * (1 - .34 * (1 - depth) * tide) * (1 - ramp(t, .91, .09));
     }
   }
 
-  // The last logo lands before the disk pinches shut. The punch and wave share that same center.
-  const collapseAt = 4570, releaseAt = 5220, revealAt = 6970, endAt = 8000;
-  function drawBlackHole(elapsed) {
-    const formed = ramp(elapsed, 0, 1350);
-    const fed = ramp(elapsed, 1250, collapseAt - 1250);
-    const collapse = ramp(elapsed, collapseAt, 515);
-    const scale = (.12 + .88 * formed + .09 * fed) * (1 - collapse) + .014 * collapse;
-    hole.style.opacity = ramp(elapsed, 0, 570) * (1 - ramp(collapse, .93, .07));
-    hole.style.transform = `rotate(${-6 + 8 * fed - 5 * collapse}deg) scale(${scale})`;
+  // Refract the actual brand lettering. Only the pixels under the moving circular lens are sampled.
+  // A radial lookup table keeps the per-pixel work to a small patch even on a large desktop.
+  const lensContext = lens.getContext('2d', { alpha: true });
+  let patch, rings, lensSize;
+  const samples = 768;
+  const scaleByRing = new Float32Array(samples);
+  const twistByRing = new Float32Array(samples);
+  const edgeByRing = new Float32Array(samples);
+  const lightByRing = new Float32Array(samples);
+  const fringeByRing = new Float32Array(samples);
 
-    const launch = progress(elapsed, releaseAt, 800);
-    const kick = 1 - (1 - launch) ** 4;
-    const settle = ramp(elapsed, releaseAt + 260, 510);
-    flash.style.opacity = ramp(collapse, .78, .22) * (1 - ramp(elapsed, releaseAt, 250));
-    flash.style.transform = `scale(${.35 + .65 * collapse + 1.5 * kick})`;
-    wave.style.opacity = ramp(elapsed, releaseAt, 65) * (1 - ramp(elapsed, releaseAt + 65, 770)) * .48;
-    wave.style.transform = `scale(${.025 + 1.08 * kick}, ${.025 + .79 * kick})`;
-    wordmark.style.opacity = ramp(elapsed, releaseAt, 160);
-    wordmark.style.transform = `scale(${.025 + 1.095 * kick - .12 * settle}, ${.015 + 1.075 * kick - .09 * settle})`;
+  function prepareLens() {
+    if (!lensContext || !markWidth || !markHeight) return false;
+    const size = Math.min(400, Math.max(160, Math.ceil(markWidth * .48 * Math.min(devicePixelRatio || 1, 1.5))));
+    if (lensSize !== size) {
+      lensSize = lens.width = lens.height = size;
+      patch = lensContext.createImageData(size, size);
+      rings = new Uint16Array(size * size);
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          const radius = Math.hypot((x + .5) * 2 / size - 1, (y + .5) * 2 / size - 1);
+          const index = y * size + x;
+          rings[index] = Math.min(samples, Math.round(radius * (samples - 1)));
+          patch.data[index * 4 + 3] = 255 * clamp((1 - radius) * size * .5);
+        }
+      }
+    }
+    if (typePixels) return true;
+    const atlas = document.createElement('canvas');
+    const unit = 210 / markHeight;
+    atlas.width = Math.ceil(markWidth * unit);
+    atlas.height = 210;
+    const ctx = atlas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return false;
+    ctx.font = markStyle.fontWeight + ' ' + (parseFloat(markStyle.fontSize) * unit) + 'px ' + markStyle.fontFamily;
+    const tracking = parseFloat(markStyle.letterSpacing) * unit;
+    const metrics = ctx.measureText('BEST');
+    const ascent = metrics.fontBoundingBoxAscent ?? metrics.actualBoundingBoxAscent;
+    const descent = metrics.fontBoundingBoxDescent ?? metrics.actualBoundingBoxDescent;
+    const baseline = (atlas.height + ascent - descent) / 2;
+    const colors = [getComputedStyle(wordmark.firstElementChild).color, markStyle.color];
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, atlas.width, atlas.height);
+    let x = 0;
+    for (const [i, letter] of Array.from(wordmark.textContent).entries()) {
+      ctx.fillStyle = colors[i ? 1 : 0];
+      ctx.fillText(letter, x, baseline);
+      x += ctx.measureText(letter).width + tracking;
+    }
+    typePixels = ctx.getImageData(0, 0, atlas.width, atlas.height);
+    return true;
+  }
 
-    const reveal = ramp(elapsed, revealAt, endAt - revealAt);
-    hero.style.setProperty('--intro-reveal', reveal);
-    scene.style.opacity = 1 - reveal;
+  function refract(radius, offsetX, offsetY, scale, strength, opacity) {
+    const size = lensSize;
+    const { data: ink, width: iw, height: ih } = typePixels;
+    const unit = iw / (markWidth * scale);
+    for (let i = 0; i < samples; i++) {
+      const r = i / (samples - 1);
+      const curve = 1 - r * r;
+      // A folded inner image and a grazing outer image meet the undistorted lettering at the rim.
+      const magnification = 1 - strength * curve * (2.7 + 1.18 * Math.cos(12.4 * r));
+      const twist = strength * curve * (.72 + .22 * Math.sin(r * Math.PI * 3));
+      scaleByRing[i] = Math.cos(twist) * magnification * radius * unit;
+      twistByRing[i] = Math.sin(twist) * magnification * radius * unit;
+      lightByRing[i] = strength * (.17 + .69 * (Math.cos(3.4 * Math.PI * r - .45) * .5 + .5) ** 2);
+      fringeByRing[i] = strength * (.22 + .95 * r ** 2) * Math.sin(r * Math.PI);
+      edgeByRing[i] = strength * (15 * Math.exp(-((r - .964) ** 2) * 4300) + 3.5 * r ** 5);
+    }
+    const originX = iw / 2 + offsetX * unit, originY = ih / 2 + offsetY * unit;
+    const out = patch.data;
+    for (let y = 0; y < size; y++) {
+      const ny = (y + .5) * 2 / size - 1;
+      for (let x = 0; x < size; x++) {
+        const index = y * size + x, ring = rings[index];
+        if (ring === samples) continue;
+        const nx = (x + .5) * 2 / size - 1;
+        const c = scaleByRing[ring], s = twistByRing[ring];
+        const u = originX + nx * c - ny * s, v = originY + ny * c + nx * s;
+        const sx = Math.floor(u), sy = Math.floor(v);
+        const shine = edgeByRing[ring] * (.54 - .33 * nx + .23 * ny);
+        const transmission = 1 - lightByRing[ring] * (.45 + .24 * nx - .17 * ny);
+        const dest = index * 4;
+        let red = 0, green = 0, blue = 0;
+        if (sx >= 0 && sx < iw - 1 && sy >= 0 && sy < ih - 1) {
+          const fx = u - sx, fy = v - sy;
+          const a = (1 - fx) * (1 - fy), b = fx * (1 - fy), d = fx * fy, e = (1 - fx) * fy;
+          const top = (sy * iw + sx) * 4, bottom = top + iw * 4;
+          red = ink[top] * a + ink[top + 4] * b + ink[bottom] * e + ink[bottom + 4] * d;
+          green = ink[top + 1] * a + ink[top + 5] * b + ink[bottom + 1] * e + ink[bottom + 5] * d;
+          blue = ink[top + 2] * a + ink[top + 6] * b + ink[bottom + 2] * e + ink[bottom + 6] * d;
+          // Slight dispersion at ink edges gives the curved surface a different finish from the flat type.
+          const fringe = fringeByRing[ring];
+          red += fringe * (nx * (ink[top + 4] - ink[top]) + ny * (ink[bottom] - ink[top]));
+          blue -= fringe * (nx * (ink[top + 6] - ink[top + 2]) + ny * (ink[bottom + 2] - ink[top + 2]));
+        }
+        out[dest] = red * transmission + shine * 1.10;
+        out[dest + 1] = green * transmission + shine;
+        out[dest + 2] = blue * transmission + shine * .92;
+      }
+    }
+    lensContext.putImageData(patch, 0, 0);
+    lens.style.width = (2 * radius) + 'px';
+    lens.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+    lens.style.opacity = opacity;
+  }
+
+  function drawRelease(time) {
+    const p = progress(time, releaseAt, 1700);
+    const emerge = ease(progress(p, 0, .82));
+    const settle = ramp(p, .71, .29);
+    const scale = .085 + .974 * emerge - .059 * settle;
+    const opacity = ramp(p, 0, .12);
+    wordmark.style.transform = `scale(${scale})`;
+    wordmark.style.opacity = opacity;
+    if (p < 1 && prepareLens()) {
+      const pass = ramp(p, .24, .76);
+      const radius = markWidth * (.042 + .218 * ramp(p, 0, .36)) * (1 - pass ** 1.5);
+      if (radius > 1) {
+        const dx = -.082 * markWidth * Math.sin(Math.PI * p);
+        const dy = .025 * markWidth * Math.sin(Math.PI * 2 * p);
+        refract(radius, dx, dy, scale, 1 - pass * .72, opacity * (1 - ramp(p, .88, .12)));
+        return;
+      }
+    }
+    lens.style.opacity = 0;
   }
 
   const listeners = new AbortController();
@@ -211,6 +347,7 @@
   measure();
   const layout = new ResizeObserver(() => { fitHeader(); measure(); });
   layout.observe(stage);
+  layout.observe(wordmark);
   if (header) layout.observe(header);
 
   let clock = 0, previous = null, frame = 0, done = false, visible = false;
@@ -238,12 +375,23 @@
     const elapsed = clock - suctionAt;
     if (elapsed < 320) drawTyping(clock);
     else if (!headline.hidden) headline.hidden = true;
-    if (elapsed < collapseAt) {
-      if (width && height) drawTiles(clock, elapsed);
-    } else if (!field.hidden) {
-      field.hidden = canvas.hidden = true;
+    if (!width || !height) return;
+    const view = camera(Math.max(0, elapsed));
+    if (elapsed < releaseAt) {
+      drawTiles(clock, elapsed, view);
+      if (elapsed >= -240) drawDisk(elapsed, view);
+    } else {
+      if (!field.hidden) {
+        field.hidden = hole.hidden = true;
+        night.style.opacity = 1;
+      }
+      drawRelease(elapsed);
     }
-    if (elapsed >= 0) drawBlackHole(elapsed);
+    if (elapsed >= revealAt) {
+      const reveal = ramp(elapsed, revealAt, endAt - revealAt);
+      hero.style.setProperty('--intro-reveal', reveal);
+      scene.style.opacity = 1 - reveal;
+    }
   }
   function tick(now) {
     if (previous !== null) clock += now - previous;
@@ -261,6 +409,7 @@
     visible = entry.isIntersecting;
     syncPlayback();
   });
+  document.fonts?.ready.then(() => { if (!done) measure(); });
   scene.querySelector('button').addEventListener('click', finish, { signal: listeners.signal });
   document.addEventListener('visibilitychange', syncPlayback, { signal: listeners.signal });
   reduced.addEventListener('change', () => { if (reduced.matches) finish(); }, { signal: listeners.signal });
