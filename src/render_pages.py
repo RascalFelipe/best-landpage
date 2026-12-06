@@ -22,7 +22,10 @@ PAGES = {
 
 
 def versioned_asset(filename):
-    digest = sha256((OUT / "assets" / filename).read_bytes()).hexdigest()[:12]
+    data = (OUT / "assets" / filename).read_bytes()
+    if filename.endswith((".css", ".js")):
+        data = data.replace(b"\r\n", b"\n")
+    digest = sha256(data).hexdigest()[:12]
     return f"/assets/{filename}?v={digest}"
 
 
@@ -43,6 +46,32 @@ def icon(name):
     return f'<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{shapes[name]}</svg>'
 
 
+def pricing():
+    rows = [
+        ("Alunos", "book", ("Até 4", "Mais de 4", "Por turma ou professor")),
+        ("Track Forge", "grid", ("1 trilha em lista", "Todos os layouts", "Todos os layouts")),
+        ("Pacotes de exercícios", "aperture", ("Até 5", "Mais de 5", "Biblioteca da escola")),
+        ("Distintivos", "check", ("Até 3 criações", "Mais de 3 criações", "Criação pela equipe")),
+        ("Relatórios mensais", "calendar", ("Manuais", "Com opção de IA", "Com opção de IA")),
+        ("Contratos", "book", ("2 modelos BEST fixos", "Personalizáveis", "Personalizáveis")),
+    ]
+    plans = [
+        ("Free", "Para quem ensina por conta própria e atende até quatro alunos.", "R$ 0", "Começar no Free"),
+        ("Pro", "Para professores solo que precisam de mais espaço para criar e ensinar.", "Sob consulta", "Consultar Pro"),
+        ("School", "Para escolas que coordenam professores, turmas e contratos.", "Sob consulta", "Consultar School"),
+    ]
+    cards = []
+    for i, (name, description, price, label) in enumerate(plans):
+        limits = "".join(f'<div><dt>{icon(symbol)}{feature}</dt><dd>{values[i]}</dd></div>' for feature, symbol, values in rows)
+        action = (f'<a class="plan-action" href="https://portal.bestcourse.com.br/create-school?plan=free">{label}</a>'
+                  if name == "Free" else f'<button type="button" class="plan-action" data-book="Plano {name}" aria-haspopup="dialog">{label}</button>')
+        cards.append(f'<article class="plan-card"><h3>{name}</h3><p class="plan-audience">{description}</p><p class="plan-price">{price}</p><dl>{limits}</dl>{action}</article>')
+    return f"""<section id="planos" class="plan-section" aria-labelledby="planos-title"><div class="shell">
+      <h2 id="planos-title">Planos do BEST</h2><div class="plan-grid">{''.join(cards)}</div>
+      <p class="plan-footnote">Todos os planos incluem aulas individuais e em grupo e acesso ao portal do aluno.</p>
+    </div></section>"""
+
+
 def brand():
     return '<span class="brand-icon" aria-hidden="true"></span><span class="wordmark">BEST</span><span class="brand-system">Sistema</span>'
 
@@ -56,6 +85,7 @@ def header(key):
     <a href="#aula">O sistema</a>
     <a href="#historia-da-best">Nossa história</a>
     <a href="#recursos" data-explore>Recursos</a>
+    <a href="#planos">Planos</a>
     <a href="#roadmap-title">Próximas atualizações</a>
   </nav>
   <button class="mast-start mast-login" type="button" disabled title="Acesso ao sistema em breve" aria-label="Entrar — acesso ao sistema em breve">Entrar</button>
@@ -106,6 +136,8 @@ def dialogs(has_unlock):
   <p class="eyebrow" data-contact-purpose>Demonstração do BEST</p><h2 id="booking-title">O que você quer ver?</h2>
   <p data-contact-detail>Escolha o assunto para combinar um horário com Felipe pelo WhatsApp.</p>
   <fieldset id="interests"><legend>Meu foco</legend>
+    <label><input type="radio" name="interest" value="Plano Pro"> Plano Pro</label>
+    <label><input type="radio" name="interest" value="Plano School"> Plano School</label>
     <label><input type="radio" name="interest" value="preparo das aulas" checked> Preparo das aulas</label>
     <label><input type="radio" name="interest" value="Track Forge"> Track Forge</label>
     <label><input type="radio" name="interest" value="gestão de professores"> Gestão de professores</label>{pillar_interests}
@@ -130,6 +162,7 @@ for key, (label, _, _, _, description) in PAGES.items():
         body = body.replace("{{metric}}", metric())
     has_unlock = key in ("desbloqueios", "circuito")
     if key == "circuito":
+        body = body.replace("{{pricing}}", pricing())
         body = body.replace("{{hero_demo}}", hero_demo())
         body = body.replace("{{hq_story}}", (ROOT / "pages" / "historia.html").read_text())
         body = body.replace("{{comic_stylesheet}}", versioned_asset("quadrinhos/edicao.css"))
@@ -140,8 +173,8 @@ for key, (label, _, _, _, description) in PAGES.items():
     if key != "desbloqueios":
         styles.append(key)
     if key == "circuito":
-        styles.extend(["hero-demo", "hero-award", "hero-features", "best-story", "section-grain", "orbit/experience"])
-    style_urls = [versioned_asset(f"{sheet}.css") if sheet in ("circuito", "unlock", "best-story", "hero-demo", "hero-features", "section-grain", "orbit/experience") else f"/assets/{sheet}.css" for sheet in styles]
+        styles.extend(["hero-demo", "hero-award", "hero-features", "best-story", "section-grain", "orbit/experience", "pricing"])
+    style_urls = [versioned_asset(f"{sheet}.css") if sheet in ("circuito", "unlock", "best-story", "hero-demo", "hero-features", "section-grain", "orbit/experience", "pricing") else f"/assets/{sheet}.css" for sheet in styles]
     style = "".join(f'<link rel="stylesheet" href="{url}">' for url in style_urls)
     scripts = ['vendor/gsap.min','common']
     if key in ("ritmo", "pulso", "modulo"):
