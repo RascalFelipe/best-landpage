@@ -67,8 +67,7 @@ def pricing():
                   if name == "Free" else f'<button type="button" class="plan-action" data-book="Plano {name}" aria-haspopup="dialog">{label}</button>')
         cards.append(f'<article class="plan-card"><h3>{name}</h3><p class="plan-audience">{description}</p><p class="plan-price">{price}</p><dl>{limits}</dl>{action}</article>')
     return f"""<section id="planos" class="plan-section" aria-labelledby="planos-title"><div class="shell">
-      <h2 id="planos-title">Planos do BEST</h2><div class="plan-grid">{''.join(cards)}</div>
-      <p class="plan-footnote">Todos os planos incluem aulas individuais e em grupo e acesso ao portal do aluno.</p>
+      <h2 id="planos-title">BEST planos</h2><div class="plan-grid">{''.join(cards)}</div>
     </div></section>"""
 
 

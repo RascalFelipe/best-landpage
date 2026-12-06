@@ -76,11 +76,16 @@ function setInterest() {
 }
 booking.addEventListener("change", setInterest);
 setInterest();
-const requestedPlan = new URLSearchParams(window.location.search).get("plano");
+const planUrl = new URL(window.location.href);
+const requestedPlan = planUrl.searchParams.get("plano");
 if (requestedPlan === "pro" || requestedPlan === "school") {
   const name = requestedPlan === "pro" ? "Plano Pro" : "Plano School";
   const trigger = document.querySelector(`[data-book="${name}"]`);
-  trigger?.click();
+  if (trigger) {
+    planUrl.searchParams.delete("plano");
+    history.replaceState(history.state, "", planUrl);
+    trigger.click();
+  }
 }
 window.bestMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 window.showCapture = function (img, file, alt) {
