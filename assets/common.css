@@ -128,5 +128,3 @@ dialog.pop{width:min(30rem,calc(100% - 2rem))}
 .back-to-top:focus-visible{outline:3px solid #ffbd59;outline-offset:4px}
 body:has(dialog[open]) .back-to-top{visibility:hidden;pointer-events:none}
 @media(max-width:600px){.back-to-top{right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:52px;height:52px}}
-
-.mast-login:disabled{background:transparent;border-color:#82715c;color:#dfd6cb;cursor:default}

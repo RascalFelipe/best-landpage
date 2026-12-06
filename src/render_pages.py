@@ -87,7 +87,7 @@ def header(key):
     <a href="#planos">Planos</a>
     <a href="#roadmap-title">Próximas atualizações</a>
   </nav>
-  <button class="mast-start mast-login" type="button" disabled title="Acesso ao sistema em breve" aria-label="Entrar — acesso ao sistema em breve">Entrar</button>
+  <a class="mast-start" href="https://portal.bestcourse.com.br/">Entrar</a>
 </div></header>'''
     name, url, anchor_text, anchor_url, _ = PAGES[key]
     demo = '' if key == "circuito" else '\n    <button class="header-demo" type="button" data-book aria-label="Agendar demonstração"><span class="full-label">Agendar demonstração</span><span class="short-label" aria-hidden="true">Agendar demo</span></button>'

@@ -66,6 +66,6 @@ The explorer sits outside the comic's sticky container. Its scroll lock retains 
 
 ## Current integration points
 
-The approved design intentionally leaves **Entrar** disabled, with the “Acesso ao sistema em breve” hint. Set its final production-system destination when login is ready. **Quero usar o sistema** opens the pricing section. **Começar no Free** opens solo teacher signup. **Consultar Pro** and **Consultar School** open the contact dialog with the selected plan and continue to BEST’s WhatsApp number.
+**Entrar** opens the BEST portal at `https://portal.bestcourse.com.br/` so visitors can choose how to sign in. **Quero usar o sistema** opens the pricing section. **Começar no Free** opens solo teacher signup. **Consultar Pro** and **Consultar School** open the contact dialog with the selected plan and continue to BEST’s WhatsApp number.
 
 Imported from the approved BEST landing-page source at commit `45710d62fb5d4726cbe7ea608564c22344842094`. The previous production landing page remains in Git history, immediately before this replacement.
