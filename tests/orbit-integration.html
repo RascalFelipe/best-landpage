@@ -12,9 +12,15 @@ document.querySelector('#run').onclick=async()=>{
  const checks=[];const ok=(value,label)=>{if(!value)throw Error(label);checks.push(label);result.textContent=checks.map(x=>'PASS '+x).join('\n')};
  try{
   const [width,height]=document.querySelector('#size').value.split(',').map(Number);frame.width=width;frame.height=height;
-  frame.src='/_qa-orbit-page.html?run='+Date.now();await new Promise(resolve=>frame.onload=resolve);
-  const w=frame.contentWindow,d=frame.contentDocument,$=s=>d.querySelector(s),$$=s=>[...d.querySelectorAll(s)];
-  await until(()=>$('.offer-areas button'),'module loaded');await d.fonts.ready;await wait(350);
+  let w,d;
+  const $=s=>d.querySelector(s),$$=s=>[...d.querySelectorAll(s)];
+  async function loadPage(){
+   const loaded=new Promise(resolve=>frame.addEventListener('load',resolve,{once:true}));
+   frame.src='/_qa-orbit-page.html?run='+Date.now();
+   await loaded;w=frame.contentWindow;d=frame.contentDocument;
+   await until(()=>$('.offer-areas button'),'module loaded');await d.fonts.ready;await wait(350);
+  }
+  await loadPage();
   ok($('.experience').dataset.phase==='idle'&&!d.documentElement.hasAttribute('data-orbit-locked'),'hero does not activate or lock the experience');
   ok($('.experience-skip').hidden,'skip is hidden outside the experience');
   ok($$('.teacher-loop').length===1&&!$('.unlock-console'),'old duplicate sections are removed');
@@ -48,8 +54,13 @@ document.querySelector('#run').onclick=async()=>{
   ok(Math.abs($('#atualizacoes').getBoundingClientRect().top)<3,'skip reaches the real planned updates container');
   ok(d.activeElement===$('#roadmap-title'),'skip moves keyboard focus to updates');
   ok($('.experience-skip').hidden,'skip disappears after leaving the container');
-  $('[data-explore]').click();await wait(1200);$('[data-replay]').click();await until(()=>$('.experience').dataset.phase==='awaiting','replay');
-  ok($$('[data-area-check][data-complete="true"]').length===0,'replay resets the four-category checklist');
+  $('[data-explore]').click();await until(()=>d.activeElement===$('#orbit-title'),'return to the explorer');
+  ok($('.experience').dataset.phase==='ready'&&$$('[data-area-check][data-complete="true"]').length===4,'returning to the explorer preserves completed categories');
+  ok(!w.__qaErrors.length,'no application errors during exploration: '+w.__qaErrors.join(' | '));
+  await loadPage();
+  ok($$('[data-area-check][data-complete="true"]').length===0,'a fresh visit starts with an empty checklist');
+  $('[data-explore]').click();await until(()=>$('.experience').dataset.phase==='awaiting','new visit reaches the invitation');
+  ok(d.documentElement.hasAttribute('data-orbit-locked'),'the new visit reaches the locked checkpoint before skipping');
   $('[data-skip-experience]').click();await wait(1200);
   ok(!d.documentElement.hasAttribute('data-orbit-locked')&&Math.abs($('#atualizacoes').getBoundingClientRect().top)<3,'skip bypasses the animation gate');
   ok(d.documentElement.scrollWidth<=width+1,'page has no horizontal overflow');

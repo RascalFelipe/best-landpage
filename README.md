@@ -58,14 +58,14 @@ Follow BEST-System's own `AGENTS.md` and `docs/verification.md` when changing or
 
 ### Loop-to-orbit integration checks
 
-Run `python -B tests/prepare_orbit_qa.py`, serve the repository root, and open `/_qa-orbit.html`. Run the checks at each supplied desktop and mobile width. The fixture uses reduced motion to verify section offsets, navigation, scroll locking, initially empty category checklists, all four modals, feature screenshots, discovery check marks, replay, and the skip destination. Remove the generated `_qa-orbit.html` and `_qa-orbit-page.html` before publishing; both are ignored by Git.
+Run `python -B tests/prepare_orbit_qa.py`, serve the repository root, and open `/_qa-orbit.html`. Run the checks at each supplied desktop and mobile width. The fixture uses reduced motion to verify section offsets, navigation, scroll locking, initially empty category checklists, all four modals, feature screenshots, discovery check marks, return visits, and the skip destination. Remove the generated `_qa-orbit.html` and `_qa-orbit-page.html` before publishing. Git ignores both files.
 
-Also check the regular page with motion enabled: the colored icons and text collapse into the teacher, the B invitation appears, and clicking B reveals the orbit explorer. The four letters stay fixed while small dots orbit. Visiting all four categories releases the page scroll; “Pular esta parte” always bypasses the experience and focuses the real planned-updates section. Discovery counts persist, but category completion starts empty on a new page load and resets on replay.
+With motion enabled, verify that the colored icons and text collapse into the teacher, the B invitation appears, and clicking B reveals the orbit explorer. The four letters stay fixed while small dots orbit. Visiting all four categories releases the page scroll. “Pular” skips the experience and focuses the planned-updates section. A visitor can return to the explorer with the completed categories still checked. A new page load clears the checklist and preserves discovery counts.
 
 The explorer sits outside the comic's sticky container. Its scroll lock retains the section's document offset, including layout changes in the story above it. Direct navigation to planned updates bypasses the animation. The existing hero, product-demo bundle, and savings module are separate from this experience.
 
 ## Current integration points
 
-The approved design intentionally leaves **Entrar** disabled, with the “Acesso ao sistema em breve” hint. Set its final production-system destination when login is ready. **Quero usar o sistema** opens the contact dialog and continues to the configured BEST WhatsApp number.
+The approved design intentionally leaves **Entrar** disabled, with the “Acesso ao sistema em breve” hint. Set its final production-system destination when login is ready. **Quero usar o sistema** opens the pricing section. **Começar no Free** opens solo teacher signup. **Consultar Pro** and **Consultar School** open the contact dialog with the selected plan and continue to BEST’s WhatsApp number.
 
 Imported from the approved BEST landing-page source at commit `45710d62fb5d4726cbe7ea608564c22344842094`. The previous production landing page remains in Git history, immediately before this replacement.

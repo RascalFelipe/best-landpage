@@ -8,9 +8,10 @@
 .hs-copy>p{max-width:510px;margin:0 auto;color:#c5bfc0;font-size:20px;line-height:1.65}
 .hs-copy>p .hs-teach{font-size:calc(1em + 2px);font-weight:700;color:#ffbd59}
 .hs-ctas{display:flex;flex-direction:row;justify-content:center;align-items:stretch;gap:14px;margin-top:30px;pointer-events:auto}
-.hs-ctas button{border:1px solid #ffcf85;border-radius:9px;padding:16px 25px;background:#ffbd59;color:#211a12;font:600 17px inherit;box-shadow:0 5px 36px #ffbd5915;cursor:pointer;font-family:inherit;font-size:17px;font-weight:600}
-.hs-ctas button:hover{background:#ffd08a;box-shadow:0 5px 40px #ffbd5930}
-.hs-ctas a{color:#ccc3bd;font-size:15px;text-underline-offset:5px}
+.hs-ctas .hs-plan-link{text-decoration:none;text-align:center}
+.hs-ctas .hs-plan-link,.hs-ctas button{border:1px solid #ffcf85;border-radius:9px;padding:16px 25px;background:#ffbd59;color:#211a12;font:600 17px inherit;box-shadow:0 5px 36px #ffbd5915;cursor:pointer;font-family:inherit;font-size:17px;font-weight:600}
+.hs-ctas .hs-plan-link:hover,.hs-ctas button:hover{background:#ffd08a;box-shadow:0 5px 40px #ffbd5930}
+.hs-ctas a:not(.hs-plan-link){color:#ccc3bd;font-size:15px;text-underline-offset:5px}
 .hs-gallery{position:absolute;inset:0;pointer-events:none;mask-image:linear-gradient(transparent,#000 5%,#000 92%,transparent)}
 .hs-float{position:absolute;left:var(--x);top:var(--y);width:min(var(--card-width),max(300px,var(--relative-width)));transform:translate3d(0,0,0);will-change:transform}
 .hs-float:has(.hs-support){width:min(var(--card-width),max(170px,var(--relative-width)))}
@@ -61,7 +62,7 @@
 html:has(.hs-demo-dialog[open]){overflow:hidden}
 @media(max-width:600px){.hs-demo-dialog{width:100%;height:100dvh;max-height:100dvh;border-radius:0;margin:0}.hs-demo-header{padding:12px 16px}.hs-demo-header h2{font-size:18px}}
 
-@media(max-width:600px){.hs-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hs-ctas button,.hs-ctas .hs-try{padding:12px 10px;font-size:14px;line-height:1.35}}
+@media(max-width:600px){.hs-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hs-ctas .hs-plan-link,.hs-ctas button,.hs-ctas .hs-try{padding:12px 10px;font-size:14px;line-height:1.35}}
 .hs-opening{position:absolute;inset:0;z-index:5;overflow:hidden;background:#1b191a}
 .hs-opening[hidden]{display:none}
 .hs-opening-halo{position:absolute;inset:0;background-image:radial-gradient(#aaa39640 .8px,transparent .9px);background-size:19px 19px;mask-image:radial-gradient(ellipse at 62% 48%,black,transparent 75%)}

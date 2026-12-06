@@ -3,7 +3,6 @@
   if (!hero) return;
   const dialog = document.querySelector('.hs-demo-dialog');
   const opener = hero.querySelector('[data-open-demo]');
-  const mount = dialog.querySelector('.hs-demo-mount');
   const awards = new Map();
   let visible = true;
   let motionModule;
@@ -54,7 +53,7 @@
   compact.addEventListener('change', updateMotion);
 
   function isPaused() {
-    return hero.classList.contains('hs-intro-active') || !visible || document.hidden || dialog.open;
+    return hero.classList.contains('hs-intro-active') || !visible || document.hidden || dialog?.open === true;
   }
   function updateMotion() {
     hero.classList.toggle('hs-paused', isPaused());
@@ -89,6 +88,8 @@
   document.addEventListener('visibilitychange', updateMotion);
   hero.addEventListener('best-intro-complete', updateMotion);
 
+  if (!opener || !dialog) return;
+  const mount = dialog.querySelector('.hs-demo-mount');
   opener.addEventListener('click', () => {
     scrollBeforeOpen = window.scrollY;
     const frame = document.createElement('iframe');

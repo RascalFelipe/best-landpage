@@ -57,7 +57,13 @@ const trainingInterests = {
 };
 function setInterest() {
   const interest = booking.querySelector("input:checked").value;
-  const copy = trainingInterests[interest] || {
+  const plan = ["Plano Pro", "Plano School"].includes(interest) ? interest : null;
+  const copy = plan ? {
+    purpose: plan,
+    title: `Converse sobre o ${plan}`,
+    detail: "Consulte o valor e combine a ativação do seu espaço com a BEST.",
+    message: `Olá, Felipe! Quero saber o valor e como ativar o ${plan} do BEST.`
+  } : trainingInterests[interest] || {
     purpose: "Demonstração do BEST",
     title: "O que você quer ver?",
     detail: "Escolha o assunto para combinar um horário com Felipe pelo WhatsApp.",
@@ -70,6 +76,12 @@ function setInterest() {
 }
 booking.addEventListener("change", setInterest);
 setInterest();
+const requestedPlan = new URLSearchParams(window.location.search).get("plano");
+if (requestedPlan === "pro" || requestedPlan === "school") {
+  const name = requestedPlan === "pro" ? "Plano Pro" : "Plano School";
+  const trigger = document.querySelector(`[data-book="${name}"]`);
+  trigger?.click();
+}
 window.bestMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 window.showCapture = function (img, file, alt) {
   img.src = "/assets/media/" + file + ".webp";
