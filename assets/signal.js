@@ -128,6 +128,9 @@
     }
     const cycle = 5600;
     let visible = false, paused = false, clock = 0, previous = 0, frame = 0, lastPaint = 0;
+    const grid = panel.querySelector(".word-grid");
+    let hovering = false;
+    const reading = () => hovering || grid.contains(document.activeElement);
 
     function draw(complete = false) {
       cells.forEach((cell, row) => {
@@ -153,7 +156,7 @@
     }
     function animate(now) {
       frame = 0;
-      if (!visible || document.hidden || paused || window.bestMotion.matches) return;
+      if (!visible || document.hidden || paused || reading() || window.bestMotion.matches) return;
       if (previous) clock += Math.min(now - previous,90);
       previous = now;
       if (now - lastPaint > 45) { draw(); lastPaint = now; }
@@ -162,18 +165,17 @@
     function sync() {
       if (frame) cancelAnimationFrame(frame);
       frame = 0; previous = 0;
-      const staticWords = paused || window.bestMotion.matches;
+      const staticWords = paused || reading() || window.bestMotion.matches;
       if (rotateWords && (!visible || document.hidden || staticWords)) {
         settleBoard();
       }
       const subject = rotateWords ? "ciclo de palavras" : "exemplos";
-      const label = (staticWords ? "Retomar " : "Pausar ") + subject;
+      const label = (paused ? "Retomar " : "Pausar ") + subject;
       if (toggle) {
         toggle.hidden = window.bestMotion.matches;
         toggle.setAttribute("aria-label",label);
         toggle.title = label;
-        toggle.setAttribute("aria-pressed",String(staticWords));
-        toggle.querySelector("path").setAttribute("d",staticWords ? "M8 4.5 19 12 8 19.5z" : "M8 5v14m8-14v14");
+        toggle.querySelector("path").setAttribute("d",paused ? "M8 4.5 19 12 8 19.5z" : "M8 5v14m8-14v14");
       }
       if (staticWords) {
         draw(true);
@@ -181,6 +183,10 @@
       if (visible && !document.hidden && !staticWords) frame = requestAnimationFrame(animate);
     }
     toggle?.addEventListener("click",() => { paused = !paused; sync(); });
+    grid.addEventListener("pointerenter",event => { hovering = event.pointerType !== "touch"; sync(); });
+    grid.addEventListener("pointerleave",() => { hovering = false; sync(); });
+    grid.addEventListener("focusin",sync);
+    grid.addEventListener("focusout",() => queueMicrotask(sync));
     document.addEventListener("visibilitychange",sync);
     window.bestMotion.addEventListener("change",sync);
     if ("IntersectionObserver" in window) {

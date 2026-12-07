@@ -15,6 +15,11 @@
     shadow.append(template.content.cloneNode(true));
   }
 
+  const stylesheet = shadow.querySelector('link[data-href]');
+  const revealReader = () => reader.setAttribute('data-ready', '');
+  stylesheet.addEventListener('load', revealReader, { once: true });
+  stylesheet.addEventListener('error', revealReader, { once: true });
+  stylesheet.href = stylesheet.dataset.href;
   const viewport = shadow.querySelector('.edition-scroll');
   const edition = shadow.querySelector('.edition-page');
   const summary = shadow.querySelector('.toc > summary');
@@ -46,6 +51,9 @@
     const oldY = window.scrollY;
     const top = start();
     const oldLoopOffset = distance + section.offsetHeight;
+    // If the reader mounts late, a visitor can already be looking at the loop
+    // while the last few pixels of the unexpanded story are still on screen.
+    const lookingPastStory = oldY + (distance === 0 ? innerHeight / 2 : 0) >= top + oldLoopOffset - 1;
     // The loop's grid and type change with the viewport. Reserve exactly the
     // space above its heading plus the upper half of the first line.
     const headingInset = nextTitle.getBoundingClientRect().top - next.getBoundingClientRect().top;
@@ -62,7 +70,7 @@
     // Keep later sections anchored if fonts, image dimensions, or a rotation
     // change the amount of story above them.
     const delta = distance + section.offsetHeight - oldLoopOffset;
-    if (delta && !document.documentElement.hasAttribute('data-orbit-locked') && oldY >= top + oldLoopOffset - 1) {
+    if (delta && lookingPastStory && !document.documentElement.hasAttribute('data-orbit-locked')) {
       window.scrollTo({ top: oldY + delta, behavior: 'instant' });
     }
     followPage();

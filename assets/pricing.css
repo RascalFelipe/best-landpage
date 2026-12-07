@@ -30,12 +30,12 @@
   .plan-section h2 { margin-bottom: 16px; }
   .plan-jumps {
     position: sticky; top: 8px; z-index: 2;
-    display: grid; grid-template-columns: repeat(3, 1fr);
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
     margin-bottom: 16px; padding: 3px;
     border: 1px solid #544a3f; border-radius: 10px; background: #201d1a;
   }
   .plan-jumps a {
-    display: grid; place-items: center; min-height: 44px;
+    display: grid; place-items: center; min-height: 44px; text-align: center; overflow-wrap: anywhere;
     border-radius: 6px; color: #ffcd85; font-weight: 600; text-decoration: none;
   }
   .plan-jumps a:is(:hover, :focus-visible) { background: #382e24; }

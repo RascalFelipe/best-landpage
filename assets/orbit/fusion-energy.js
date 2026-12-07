@@ -1,5 +1,5 @@
 // Subtle trails follow the rendered icons into the portrait during the merge.
-import { projectOrbit } from './professor-loop.js?v=dc360f5baf9f';
+import { projectOrbit } from './professor-loop.js?v=f05ae8732b89';
 export const TRAIL_LIFETIME = 520;
 const trailTones = [[255,189,89], [255,213,147], [242,165,112], [255,229,181], [240,191,125]];
 const clamp = value => Math.max(0, Math.min(1, value));

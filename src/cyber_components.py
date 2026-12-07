@@ -87,7 +87,8 @@ def word_cycle(icon, key):
         encoded = escape(json.dumps(examples, ensure_ascii=False), quote=True)
         rows.append(f'<button class="word-cell" type="button" data-pillar="{pillar}" data-examples="{encoded}" data-proof="{file}" data-proof-label="{escape(alt)}" aria-label="{escape(button_label)}">{content}</button>')
     mode = " data-rotate-words" if rotate_words else ""
-    controls = "" if rotate_words else f'<button type="button" class="word-motion" aria-label="Pausar exemplos" title="Pausar exemplos" aria-pressed="false">{icon("pause")}</button>'
+    subject = "ciclo de palavras" if rotate_words else "exemplos"
+    controls = f'<button type="button" class="word-motion" aria-label="Pausar {subject}" title="Pausar {subject}" hidden>{icon("pause")}</button>'
     hint = "" if rotate_words else '<p class="component-hint">Selecione uma área para ver o exemplo no sistema.</p>'
     return f'''<section class="word-panel"{mode} aria-label="BEST em quatro letras"><div class="component-head"><h2>BEST em quatro letras</h2>{controls}</div>
     <div class="word-grid">{"".join(rows)}</div>{hint}</section>'''

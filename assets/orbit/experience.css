@@ -29,6 +29,11 @@
   text-wrap: initial;
 }
 .loop-intro h2 span { display: block; }
+.loop-intro, .loop-legend { min-width: 0; overflow-wrap: anywhere; }
+.best-orbit-experience:not([data-loading]) .loop-intro h2 em { font-family: Georgia, serif; }
+@media (scripting: enabled) {
+  .best-orbit-experience:not([data-loading]) img[loading="lazy"] { display: none; }
+}
 .loop-intro h2 em {
   color: var(--loop-gold);
   font: italic 400 1.17em/.85 Instrument, Georgia, serif;

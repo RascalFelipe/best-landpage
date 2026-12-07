@@ -18,10 +18,11 @@ document.querySelector('#run').onclick=async()=>{
    const loaded=new Promise(resolve=>frame.addEventListener('load',resolve,{once:true}));
    frame.src='/_qa-orbit-page.html?run='+Date.now()+hash;
    await loaded;w=frame.contentWindow;d=frame.contentDocument;
-   await until(()=>$('.offer-areas button'),'module loaded');await d.fonts.ready;await wait(350);
+   await d.fonts.ready;await wait(350);
   }
   await loadPage();
   ok($('.experience').dataset.phase==='idle'&&!d.documentElement.hasAttribute('data-orbit-locked'),'hero does not activate or lock the experience');
+  ok(!w.performance.getEntriesByType('resource').some(entry=>/\/assets\/(quadrinhos\/|orbit\/(audio|media)\/|orbit\/orbit-demo\.js)/.test(entry.name)),'the hero defers story and explorer assets');
   ok($('.experience-skip').hidden,'skip is hidden outside the experience');
   ok($$('.teacher-loop').length===1&&!$('.unlock-console'),'old duplicate sections are removed');
   ok($$('[data-area-check][data-complete="true"]').length===0,'checklist starts incomplete');
@@ -39,6 +40,7 @@ document.querySelector('#run').onclick=async()=>{
   ok($('.experience').dataset.phase==='idle'&&!d.documentElement.hasAttribute('data-orbit-locked'),'direct updates navigation does not force an animation');
   $('[data-explore]').click();await until(()=>$('.experience').dataset.phase==='awaiting','merge invitation');
   ok(d.documentElement.hasAttribute('data-orbit-locked'),'merge locks the section at its document offset');
+  await until(()=>Math.abs($('.loop-diagram').getBoundingClientRect().top+$('.loop-diagram').getBoundingClientRect().height/2-height/2)<3,'center after deferred story layout');
   ok(Math.abs($('.loop-diagram').getBoundingClientRect().top+$('.loop-diagram').getBoundingClientRect().height/2-height/2)<3,'teacher is centered in the viewport');
   ok(!$('.experience-skip').hidden,'skip is available at the animation checkpoint');
   $('.best-launch').click();await until(()=>$('.experience').dataset.phase==='ready','orbit destination');await wait(100);
@@ -77,10 +79,15 @@ document.querySelector('#run').onclick=async()=>{
   ok(!w.__qaErrors.length,'no application runtime errors: '+w.__qaErrors.join(' | '));
   await loadPage('#plano-pro');
   await until(()=>$('#plano-pro').getBoundingClientRect().top<height,'direct plan link');
+  const reloaded=new Promise(resolve=>frame.addEventListener('load',resolve,{once:true}));
+  w.location.reload();await reloaded;w=frame.contentWindow;d=frame.contentDocument;
+  await until(()=>w.location.hash==='#plano-pro'&&Math.abs($('#plano-pro').getBoundingClientRect().top)<180,'selected plan restored');
+  ok(w.location.hash==='#plano-pro','refresh keeps the selected pricing link');
   w.scrollTo({top:w.scrollY+$('#percurso').getBoundingClientRect().bottom-height+40,behavior:'instant'});await wait(100);
   ok($('.experience').dataset.phase==='idle'&&!d.documentElement.hasAttribute('data-orbit-locked'),'returning from a direct plan link also bypasses autoplay');
   await loadPage();
   w.scrollTo({top:w.scrollY+$('#percurso').getBoundingClientRect().bottom-height-20,behavior:'instant'});await wait(100);
+  await until(()=>$('.offer-areas button'),'approaching the loop loads the explorer');
   w.dispatchEvent(new w.WheelEvent('wheel',{deltaY:80,cancelable:true}));
   await until(()=>$('.experience').dataset.phase==='awaiting','normal forward approach still starts the invitation');
   ok(d.documentElement.hasAttribute('data-orbit-locked'),'ordinary forward scrolling retains the original experience');

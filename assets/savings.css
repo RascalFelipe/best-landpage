@@ -66,13 +66,14 @@
 .savings-example { display: flex; align-items: center; gap: .7rem; padding-top: 1.1rem; margin-top: 1.35rem; border-top: 1px solid #494138; }
 .savings-example svg { flex: none; color: var(--gold); }
 .savings-note { grid-column: 1/-1; color: var(--muted-text); font-size: .84rem; line-height: 1.5; }
-@media (max-width: 900px) {
-  .savings-layout { grid-template-columns: 1fr; }
+@media (max-width: 56.25em) {
+  .savings-layout { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
   .savings-period { max-width: 100%; }
 }
-@media (max-width: 495px) {
-  .savings-pair { grid-template-columns: 1fr; }
-  .savings-metric strong { font-size: 3rem; }
+@media (max-width: 31em) {
+  .savings-pair { grid-template-columns: minmax(0, 1fr); }
+  .savings-metric strong { font-size: 3rem; white-space: normal; }
+  .savings-label { flex-wrap: wrap; }
 }
 @media (forced-colors: active) {
   .savings input[type="range"] { appearance: auto; }
@@ -88,11 +89,10 @@
 .retention-calendar b { display: block; margin-top: .65rem; padding-block: .6rem; border: 1px dashed #a78049; color: #d0b58f; font-weight: 400; font-size: .8rem; }
 .retention-action { color: #d9d0c4; line-height: 1.6; }
 @keyframes retention-month-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-@media (max-width: 900px) { .retention-layout { grid-template-columns: 1fr; } }
-@media (max-width: 495px) {
-  .retention-calendar { gap: .25rem; }
-  .retention-calendar > span { padding: .5rem .1rem; font-size: .7rem; }
-  .retention-calendar b { font-size: .65rem; }
+@media (max-width: 56.25em) { .retention-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 31em) {
+  .retention-calendar { grid-template-columns: repeat(auto-fit, minmax(min(4.25rem, 100%), 1fr)); gap: .35rem; }
+  .retention-calendar > span { padding: .5rem .15rem; }
 }
 @media (prefers-reduced-motion: reduce) { .retention-calendar > span { animation: none; } }
 

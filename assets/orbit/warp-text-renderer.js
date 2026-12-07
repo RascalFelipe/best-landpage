@@ -1,5 +1,5 @@
 // One canvas / one draw call for all words, using React Bits' WarpText shader.
-import { vertex, fragment } from './vendor/react-bits/warp-text-shader.js?v=dc360f5baf9f';
+import { vertex, fragment } from './vendor/react-bits/warp-text-shader.js?v=f05ae8732b89';
 function makeAtlas(pieces,max=4096){
   const dpr=Math.min(devicePixelRatio||1,1.5),width=Math.min(2048,max);let x=0,y=0,row=0;
   for(const p of pieces){const pad=Math.max(14,p.h*1.05),w=Math.ceil((p.w+2*pad)*dpr),h=Math.ceil((p.h+2*pad)*dpr);if(x+w>width){x=0;y+=row;row=0;}p.tile={x,y,w,h,pad,dpr};x+=w;row=Math.max(row,h);}

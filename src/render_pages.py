@@ -225,13 +225,15 @@ for key, (label, _, _, _, description) in PAGES.items():
         if key != "circuito":
             scripts.append("route")
     if key == "circuito":
-        scripts.extend(["hero-features", "hero-demo", "demo-topic", "best-story", "quadrinhos/leitura", "roadmap"])
+        scripts.extend(["hero-features", "hero-demo", "demo-topic", "roadmap"])
     if key not in ("circuito","desbloqueios"):
         scripts.append(key)
     script_urls = [versioned_asset(f"{script}.js") if has_unlock and script in ("common", "signal", "roadmap", "best-story", "quadrinhos/leitura", "professor-loop", "hero-demo", "hero-features") else f"/assets/{script}.js" for script in scripts]
     tags = ''.join(f'<script src="{url}" defer></script>' for url in script_urls)
     if key == "circuito":
-        tags += f'<script type="module" src="{versioned_asset("orbit/orbit-demo.js")}"></script>'
+        tags += (f'<script defer src="{versioned_asset("landing-sections.js")}"'
+                 f' data-story="{versioned_asset("best-story.js")}" data-reader="{versioned_asset("quadrinhos/leitura.js")}"'
+                 f' data-explorer="{versioned_asset("orbit/orbit-demo.js")}"></script>')
     theme = dict(desbloqueios='#1b191a', caderno='#f7f5ed', estudio='#121712', ritmo='#1629ad', circuito='#100f0e', pulso='#16091c', modulo='#e9e8ef')[key]
     page_title = f'{label} · BEST Sistema para professores'
     page_description = f'{description}. Explore o preparo de aulas, o Track Forge e a gestão de turmas no BEST.'

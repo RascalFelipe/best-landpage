@@ -1,9 +1,9 @@
-import { mountPulseSound } from './pulse-sound.js?v=dc360f5baf9f';
-import { createOrbitMap, mountOfferModals } from './orbit-map.js?v=dc360f5baf9f';
-import { startOrbitArrival } from './orbit-arrival.js?v=dc360f5baf9f';
-import { createLoopOrbits } from './professor-loop.js?v=dc360f5baf9f';
+import { mountPulseSound } from './pulse-sound.js?v=f05ae8732b89';
+import { createOrbitMap, mountOfferModals } from './orbit-map.js?v=f05ae8732b89';
+import { startOrbitArrival } from './orbit-arrival.js?v=f05ae8732b89';
+import { createLoopOrbits } from './professor-loop.js?v=f05ae8732b89';
 const map=createOrbitMap();
 const offers=mountOfferModals();
-startOrbitArrival(map, createLoopOrbits(), offers);
+export const openExplorer=startOrbitArrival(map, createLoopOrbits(), offers);
 
 mountPulseSound();

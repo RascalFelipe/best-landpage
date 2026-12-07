@@ -12,7 +12,11 @@ document.hidden = false;
 let soundButton;
 document.createElement = () => { const el = new EventTarget(); return el; };
 experience.append = el => { soundButton = el; };
-globalThis.IntersectionObserver = class { constructor(callback) { this.callback = callback; } observe() { this.callback([{isIntersecting:true}]); } };
+let setVisible;
+globalThis.IntersectionObserver = class {
+  constructor(callback) { setVisible = visible => callback([{isIntersecting:visible}]); }
+  observe() { setVisible(false); }
+};
 Object.assign(globalThis, { document, window, innerHeight: 800 });
 globalThis.MutationObserver = class { observe() {} };
 let audio, allowed = false, plays = 0, stops = 0, attempts = 0;
@@ -37,6 +41,11 @@ const flush = () => new Promise(resolve => setImmediate(resolve));
 const code = await readFile(new URL('../assets/orbit/pulse-sound.js', import.meta.url), 'utf8');
 const { mountPulseSound } = await import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'));
 mountPulseSound();
+await flush();
+document.dispatchEvent(new Event('pointerdown'));
+await flush();
+assert.equal(requests.size, 0, 'The hero and unrelated gestures do not download explorer audio');
+setVisible(true);
 await flush();
 assert.equal(soundButton.hidden, false, 'Blocked refresh offers an audio activation button');
 assert.equal(requests.size, 2, 'Assets load even when autoplay is denied');

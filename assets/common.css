@@ -7,6 +7,8 @@
 :root{--site-font:"Chakra Petch",Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+/* Jump directly past the lazy reader when a visitor chooses pricing or updates. */
+html:has(#planos:target,.plan-card:target,#roadmap-title:target,#atualizacoes:target){scroll-behavior:auto}
 body{--surface:#f7f5ed;--ink:#20231d;--muted:#52584b;--rule:#cecfc1;--accent:#ffbd59;--button:#22261e;--button-text:#fffdf6;--footer:#efeee3;--focus:#825300;margin:0;background:var(--surface);color:var(--ink);font:400 1rem/1.55 var(--site-font);-webkit-font-smoothing:antialiased}
 button,a,input,select,textarea,summary{font:inherit;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}
@@ -123,7 +125,8 @@ dialog.pop{width:min(30rem,calc(100% - 2rem))}
 .foot-compact .foot-bottom{padding-block:24px}
 @media(max-width:1100px){.mast-chosen-inner{grid-template-columns:1fr auto;gap:6px 20px;padding-block:14px}.mast-section-links{grid-column:1/-1;grid-row:2;justify-content:center}.mast-start{grid-column:2;grid-row:1}}
 @media(max-width:768px){
-  .mast-chosen-inner{grid-template-columns:1fr auto auto auto;gap:clamp(8px,2.5vw,16px);min-height:64px;padding-block:9px}
+  .mast-chosen-inner{display:flex;flex-wrap:wrap;gap:clamp(8px,2.5vw,16px);min-height:64px;padding-block:9px}
+  .mast-chosen .brand{margin-right:auto}
   .mast-chosen .brand{justify-self:start;min-height:44px}
   .mast-section-links{display:none}
   .mast-plans,.mast-menu summary,.mast-start{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:15px}

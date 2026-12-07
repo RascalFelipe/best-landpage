@@ -8,6 +8,8 @@
   const values = Object.fromEntries(Array.from(section.querySelectorAll("[data-savings]"), node => [node.dataset.savings, node]));
   const cash = section.querySelector(".savings-cash");
   const money = new Intl.NumberFormat("pt-BR", {style: "currency", currency: "BRL", maximumFractionDigits: 2, minimumFractionDigits: 0});
+  // Allow the currency prefix to wrap before the amount at larger text sizes.
+  const displayMoney = amount => money.format(amount).replace('\u00a0', ' ');
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const daysPerMonth = 20;
   // Illustrative scenario including lesson preparation; not a measured performance claim.
@@ -43,8 +45,8 @@
     cash.dataset.savingState = saving > 0 ? "positive" : saving < 0 ? "negative" : "neutral";
     section.querySelector("[data-cost-comparison]").textContent = saving > 0 ? "de economia potencial em " + label : saving < 0 ? "de custo adicional com o BEST em " + label : "de diferença neste cenário";
     values.hours.textContent = "−" + Math.round(days * (dailyManualMinutes - dailyBestMinutes) / 60);
-    values.money.textContent = (saving > 0 ? "+" : saving < 0 ? "−" : "") + money.format(Math.abs(saving));
-    values.lostRevenue.textContent = "−" + money.format(months * studentMonthlyTuition);
+    values.money.textContent = (saving > 0 ? "+" : saving < 0 ? "−" : "") + displayMoney(Math.abs(saving));
+    values.lostRevenue.textContent = "−" + displayMoney(months * studentMonthlyTuition);
 
   }
 

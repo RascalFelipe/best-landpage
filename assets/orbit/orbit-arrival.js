@@ -1,6 +1,6 @@
-import { createFusionEnergy, TRAIL_LIFETIME } from './fusion-energy.js?v=dc360f5baf9f';
-import { createTextVortex } from './text-vortex.js?v=dc360f5baf9f';
-import { projectOrbit, captureOrbit } from './professor-loop.js?v=dc360f5baf9f';
+import { createFusionEnergy, TRAIL_LIFETIME } from './fusion-energy.js?v=f05ae8732b89';
+import { createTextVortex } from './text-vortex.js?v=f05ae8732b89';
+import { projectOrbit, captureOrbit } from './professor-loop.js?v=f05ae8732b89';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const clamp=n=>Math.max(0,Math.min(1,n));
 const smooth=n=>{const t=clamp(n);return t*t*(3-2*t);};
@@ -85,8 +85,9 @@ export function startOrbitArrival(map, loopOrbits, offers) {
     experience.dataset.exploration='pending';
   }
   function alignExploration(){
-    if(!locked||phase!=='ready')return;
-    const delta=experience.getBoundingClientRect().top-navHeight();
+    if(!locked||phase==='travelling')return;
+    const delta=phase==='ready' ? experience.getBoundingClientRect().top-navHeight()
+      : center(diagram.getBoundingClientRect()).y-(innerHeight+navHeight())/2;
     if(Math.abs(delta)>.5){heldY+=delta;document.body.style.top=-heldY+'px';}
   }
   // The comic above can finish measuring after the loop changes height.
@@ -104,7 +105,7 @@ export function startOrbitArrival(map, loopOrbits, offers) {
     glow.style.opacity=0;energy.clear();textVortex.clear();
   }
   function invite(){
-    clearMerge();portrait(true);delete loop.dataset.fusion;setPhase('awaiting');
+    clearMerge();portrait(true);delete loop.dataset.fusion;setPhase('awaiting');alignExploration();
     launch.disabled=false;launch.focus({preventScroll:true});
     status.textContent='Tudo reunido na BEST. Clique no B para explorar o seu universo.';
   }
@@ -326,12 +327,11 @@ export function startOrbitArrival(map, loopOrbits, offers) {
     rememberDestination(target);
     if(target&&!experience.contains(target))navigationUntil=performance.now()+3000;
   },true);
-  document.querySelectorAll('[data-explore],a[href="#desbloqueios"],a[href="#recursos"]').forEach(button=>button.addEventListener('click',e=>{
-    e.preventDefault();
+  function openExplorer(){
     if(phase==='idle')begin();
     else if(phase==='awaiting'){instant(locked?0:pose());launch.focus({preventScroll:true});}
     else if(phase==='ready'){section.querySelector('#orbit-title').focus({preventScroll:true});window.scrollTo({top:locked?0:arrivalY(),behavior:reduced.matches?'instant':'smooth'});}
-  }));
+  }
   function resetExperience(){
     cancelAnimationFrame(travelFrame);travelFrame=0;journey?.kill();journey=null;clearMerge();release();transit.hidden=true;
     setPhase('idle');offers.reset();
@@ -348,4 +348,5 @@ export function startOrbitArrival(map, loopOrbits, offers) {
   window.addEventListener('pageshow',e=>{if(!e.persisted||phase==='idle')return;if(phase!=='ready')resetExperience();else holdExploration();});
   sizeDestination();
   // Do not reset the full landing's scroll position during initialization.
+  return openExplorer;
 }

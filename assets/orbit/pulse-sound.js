@@ -17,6 +17,7 @@ export function mountPulseSound() {
   new IntersectionObserver(entries => {
     inView = entries[0].isIntersecting;
     syncControl();
+    if (inView) queueMicrotask(unlock);
   }, {threshold:0}).observe(experience);
   enableSound.addEventListener('click', unlock);
   const stop = () => { if (source) { source.stop(); source = null; } };
@@ -37,7 +38,7 @@ export function mountPulseSound() {
   }
   function unlock() {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContext || document.hidden) return;
+    if (!AudioContext || document.hidden || !inView) return;
     try {
       if (!context) {
         context = new AudioContext();
@@ -53,8 +54,6 @@ export function mountPulseSound() {
   for (const type of ['pointerdown', 'pointerup', 'click', 'keydown']) {
     document.addEventListener(type, unlock, {capture:true, passive:true});
   }
-  // Prepare assets immediately after refresh; playback still respects autoplay.
-  unlock();
   window.addEventListener('pageshow', unlock);
   function pulse(event) {
     if (event.target !== disc || event.animationName !== 'launch-breathe' || event.pseudoElement) return;
