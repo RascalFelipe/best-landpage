@@ -9,9 +9,7 @@
 .plan-benefits { margin: 0 0 22px; padding: 0; list-style: none; }
 .plan-benefits li { display: flex; align-items: center; gap: 10px; min-height: 56px; padding-block: 9px; border-top: 1px solid #48413b; font-size: 15px; line-height: 1.4; color: #e5ded5; }
 .plan-benefits li:first-child { font-weight: 700; color: #f9f5ee; }
-.plan-card .icon { width: 16px; height: 16px; flex-shrink: 0; color: #ffbd70; }
-.plan-benefits li:nth-child(3n+2) .icon { color: #9fc5ff; }
-.plan-benefits li:nth-child(3n) .icon { color: #a6d7ba; }
+.plan-card .icon { width: 20px; height: 20px; flex-shrink: 0; color: #ffbd70; }
 .plan-action { display: block; width: 100%; padding: 12px; border: 1px solid #ffcf85; border-radius: 8px; background: #ffbd59; color: #241b11; font: 600 16px var(--site-font); text-decoration: none; text-align: center; cursor: pointer; }
 .plan-action:hover { background: #ffd08a; }
 .plan-card .plan-action { margin-top: auto; }

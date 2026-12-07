@@ -5,6 +5,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 from hero_demo import HERO_SUBTITLE, hero_demo
+from hero_icons import ICONS as SHARED_ICONS
 from cyber_components import cyber_sections, metric
 
 ROOT = Path(__file__).resolve().parent
@@ -43,35 +44,42 @@ def icon(name):
         "book": '<path d="M3 5h5c2.2 0 3.4.7 4 2.1C12.7 5.7 14 5 16 5h5v14h-5q-3.1 0-4 1.6-1-1.6-4-1.6H3z"/><path d="M12 7v13"/>',
         "move": '<path d="M8 4v16m8-16v16"/>',
         "check": '<path d="m4 12 5 5L20 6"/>',
+        "portal": '<rect x="2.5" y="4" width="19" height="14" rx="2"/><path d="M8 21h8m-4-3v3M3 8h18"/>',
+        "report": '<path d="M4 3v17h17M8 16v-5m5 5V6m5 10V9"/>',
+        "wallet": '<path d="M20 7H5a2 2 0 0 1 0-4h13v4M3 5v14a2 2 0 0 0 2 2h15V7m0 5h-5v5h5"/>',
+        "invite": '<circle cx="9" cy="7" r="3.5"/><path d="M2.5 20v-2a6.5 6.5 0 0 1 13 0v2M19 7v7m-3.5-3.5h7"/>',
+        "rules": '<path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
+        "signed-contract": '<path d="M6 2.5h8l4.5 4.5v4M14 3v5h4M6 2.5v18h8M9 12h4m-4 4h2m3 1 2.5 2.5 5-6"/>',
     }
-    return f'<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{shapes[name]}</svg>'
+    shape = shapes[name] if name in shapes else SHARED_ICONS[name]
+    return f'<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{shape}</svg>'
 
 
 def pricing():
     plans = [
         ("free", "Free", "Para começar a organizar suas aulas particulares.", "R$ 0", [
-            ("book", "Atenda até 4 alunos ativos."),
-            ("grid", "Seu aluno tem um portal próprio para consultar as próximas aulas, a frequência e os feedbacks."),
+            ("group", "Atenda até 4 alunos ativos."),
+            ("portal", "Seu aluno tem um portal próprio para consultar as próximas aulas, a frequência e os feedbacks."),
             ("calendar", "Organize sua agenda e registre a presença dos alunos."),
-            ("grid", "Monte uma lista de aulas na ordem em que o aluno vai estudar."),
-            ("check", "Escreva um relatório mensal para cada aluno."),
-            ("book", "Use até 2 modelos de contrato da BEST para seus alunos."),
+            ("track", "Monte uma lista de aulas na ordem em que o aluno vai estudar."),
+            ("report", "Escreva um relatório mensal para cada aluno."),
+            ("signed-contract", "Use até 2 modelos de contrato da BEST para seus alunos."),
         ]),
         ("pro", "Professor Solo", "Para quem dá aulas por conta própria e quer ampliar sua carteira de alunos.", "Sob consulta", [
-            ("book", "Sem limite de alunos ativos."),
-            ("check", "Acompanhe mensalidades, registre pagamentos e veja quem está com parcelas em atraso."),
+            ("group", "Sem limite de alunos ativos."),
+            ("wallet", "Acompanhe mensalidades, registre pagamentos e veja quem está com parcelas em atraso."),
             ("calendar", "Organize aulas individuais e em turma na sua agenda."),
-            ("grid", "Organize as aulas em listas, sequências ou mapas visuais."),
-            ("check", "Use IA para preparar o rascunho do relatório mensal e revise o texto."),
-            ("book", "Personalize os contratos que você envia aos alunos."),
+            ("track", "Organize as aulas em listas, sequências ou mapas visuais."),
+            ("report", "Use IA para preparar o rascunho do relatório mensal e revise o texto."),
+            ("signed-contract", "Personalize os contratos que você envia aos alunos."),
         ]),
         ("school", "Escola", "Para quem coordena vários professores e suas turmas.", "Sob consulta", [
-            ("book", "Convide professores para a escola, cada um com seu próprio acesso."),
+            ("invite", "Convide professores para a escola, cada um com seu próprio acesso."),
             ("calendar", "Veja em uma única agenda quais professores estão livres para receber um novo aluno."),
-            ("calendar", "Defina prazos e limites de remarcação para toda a escola."),
-            ("grid", "Publique sequências de aulas e mapas de estudo da escola."),
-            ("check", "Acompanhe os alunos por professor e organize as turmas."),
-            ("book", "Emita contratos para alunos e professores."),
+            ("rules", "Defina prazos e limites de remarcação para toda a escola."),
+            ("track", "Publique sequências de aulas e mapas de estudo da escola."),
+            ("group", "Acompanhe os alunos por professor e organize as turmas."),
+            ("signed-contract", "Emita contratos para alunos e professores."),
         ]),
     ]
     cards = []
