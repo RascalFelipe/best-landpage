@@ -1,6 +1,6 @@
-import { createFusionEnergy, TRAIL_LIFETIME } from './fusion-energy.js?v=54f08f21bf02';
-import { createTextVortex } from './text-vortex.js?v=54f08f21bf02';
-import { projectOrbit, captureOrbit } from './professor-loop.js?v=54f08f21bf02';
+import { createFusionEnergy, TRAIL_LIFETIME } from './fusion-energy.js?v=dc360f5baf9f';
+import { createTextVortex } from './text-vortex.js?v=dc360f5baf9f';
+import { projectOrbit, captureOrbit } from './professor-loop.js?v=dc360f5baf9f';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const clamp=n=>Math.max(0,Math.min(1,n));
 const smooth=n=>{const t=clamp(n);return t*t*(3-2*t);};
@@ -34,6 +34,15 @@ export function startOrbitArrival(map, loopOrbits, offers) {
   let oldOverflow='', oldBodyStyle='', locked=false;
   let skipped=false;
   let navigationUntil=0;
+  let bypassedCheckpoint=false;
+  function rememberDestination(target){
+    if(target&&!experience.contains(target)&&(experience.compareDocumentPosition(target)&Node.DOCUMENT_POSITION_FOLLOWING)){
+      bypassedCheckpoint=true;
+    }
+  }
+  const rememberHash=()=>rememberDestination(document.getElementById(location.hash.slice(1)));
+  rememberHash();
+  window.addEventListener('hashchange',rememberHash);
   const setPhase=value=>{phase=value;experience.dataset.phase=value;loopOrbits.setPhase(value);};
   // The landing header scrolls normally. Retain the experience's document offset
   // when fixing the body; the standalone demo used zero here.
@@ -266,13 +275,16 @@ export function startOrbitArrival(map, loopOrbits, offers) {
   }
   window.addEventListener('scroll',()=>{
     if(locked){if(scrollY>0)instant(0);return;}
-    if(phase==='idle' && performance.now()>=navigationUntil && inLoop() && scrollY>0 && scrollY>=threshold()-1)begin();
+    if(phase!=='idle'||bypassedCheckpoint)return;
+    // A restored scroll position or scrollbar jump can also land past the loop.
+    if(loop.getBoundingClientRect().bottom<=0){bypassedCheckpoint=true;return;}
+    if(performance.now()>=navigationUntil && inLoop() && scrollY>0 && scrollY>=threshold()-1)begin();
   },{passive:true});
   function input(delta,event){
     if(event.defaultPrevented || event.ctrlKey || !delta)return;
     navigationUntil=0;
     if(event.target.closest?.('dialog[open]')||(phase==='ready'&&event.target.closest?.('.orbit-destination')))return;
-    if(locked || (delta>0 && phase==='idle' && inLoop() && scrollY+delta>=threshold())){
+    if(locked || (!bypassedCheckpoint && delta>0 && phase==='idle' && inLoop() && scrollY+delta>=threshold())){
       if(event.cancelable)event.preventDefault();
       if(phase==='idle')begin();
     }
@@ -311,6 +323,7 @@ export function startOrbitArrival(map, loopOrbits, offers) {
     const link=event.target.closest('a[href^="#"]');
     if(!link||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
     const target=document.getElementById(link.hash.slice(1));
+    rememberDestination(target);
     if(target&&!experience.contains(target))navigationUntil=performance.now()+3000;
   },true);
   document.querySelectorAll('[data-explore],a[href="#desbloqueios"],a[href="#recursos"]').forEach(button=>button.addEventListener('click',e=>{
@@ -332,7 +345,7 @@ export function startOrbitArrival(map, loopOrbits, offers) {
   }
   reduced.addEventListener('change',()=>{if(!reduced.matches)return;if(phase==='swirl')invite();else if(phase==='travelling')finishJourney();});
   window.addEventListener('pagehide',()=>{clearMerge();cancelAnimationFrame(travelFrame);journey?.kill();release();});
-  window.addEventListener('pageshow',e=>{if(!e.persisted)return;if(phase!=='ready')resetExperience();else holdExploration();});
+  window.addEventListener('pageshow',e=>{if(!e.persisted||phase==='idle')return;if(phase!=='ready')resetExperience();else holdExploration();});
   sizeDestination();
   // Do not reset the full landing's scroll position during initialization.
 }
