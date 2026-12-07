@@ -59,27 +59,27 @@ def pricing():
     plans = [
         ("free", "Free", "Para começar a organizar suas aulas particulares.", "R$ 0", [
             ("group", "Atenda até 4 alunos ativos."),
-            ("portal", "Seu aluno tem um portal próprio para consultar as próximas aulas, a frequência e os feedbacks."),
             ("calendar", "Organize sua agenda e registre a presença dos alunos."),
             ("track", "Monte uma lista de aulas na ordem em que o aluno vai estudar."),
-            ("report", "Escreva um relatório mensal para cada aluno."),
             ("signed-contract", "Use até 2 modelos de contrato da BEST para seus alunos."),
+            ("report", "Escreva um relatório mensal para cada aluno."),
+            ("portal", "Seu aluno tem um portal próprio para consultar as próximas aulas, a frequência e os feedbacks."),
         ]),
         ("pro", "Professor Solo", "Para quem dá aulas por conta própria e quer ampliar sua carteira de alunos.", "Sob consulta", [
             ("group", "Sem limite de alunos ativos."),
-            ("wallet", "Acompanhe mensalidades, registre pagamentos e veja quem está com parcelas em atraso."),
             ("calendar", "Organize aulas individuais e em turma na sua agenda."),
             ("track", "Organize as aulas em listas, sequências ou mapas visuais."),
-            ("report", "Use IA para preparar o rascunho do relatório mensal e revise o texto."),
             ("signed-contract", "Personalize os contratos que você envia aos alunos."),
+            ("report", "Use IA para preparar o rascunho do relatório mensal e revise o texto."),
+            ("wallet", "Acompanhe mensalidades, registre pagamentos e veja quem está com parcelas em atraso."),
         ]),
         ("school", "Escola", "Para quem coordena vários professores e suas turmas.", "Sob consulta", [
-            ("invite", "Convide professores para a escola, cada um com seu próprio acesso."),
-            ("calendar", "Veja em uma única agenda quais professores estão livres para receber um novo aluno."),
-            ("rules", "Defina prazos e limites de remarcação para toda a escola."),
-            ("track", "Publique sequências de aulas e mapas de estudo da escola."),
             ("group", "Acompanhe os alunos por professor e organize as turmas."),
+            ("calendar", "Veja em uma única agenda quais professores estão livres para receber um novo aluno."),
+            ("track", "Publique sequências de aulas e mapas de estudo da escola."),
             ("signed-contract", "Emita contratos para alunos e professores."),
+            ("invite", "Convide professores para a escola, cada um com seu próprio acesso."),
+            ("rules", "Defina prazos e limites de remarcação para toda a escola."),
         ]),
     ]
     cards = []
