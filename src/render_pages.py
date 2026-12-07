@@ -3,6 +3,7 @@ from hashlib import sha256
 import re
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 from hero_demo import HERO_SUBTITLE, hero_demo
 from cyber_components import cyber_sections, metric
 
@@ -57,14 +58,18 @@ def pricing():
     ]
     plans = [
         ("Free", "Para quem ensina por conta própria e atende até quatro alunos.", "R$ 0", "Começar no Free"),
-        ("Pro", "Para professores solo que precisam de mais espaço para criar e ensinar.", "Sob consulta", "Consultar Pro"),
-        ("School", "Para escolas que coordenam professores, turmas e contratos.", "Sob consulta", "Consultar School"),
+        ("Pro", "Para professores solo que precisam de mais espaço para criar e ensinar.", "Sob consulta", "Consultar Pro no WhatsApp"),
+        ("School", "Para escolas que coordenam professores, turmas e contratos.", "Sob consulta", "Consultar School no WhatsApp"),
     ]
     cards = []
     for i, (name, description, price, label) in enumerate(plans):
         limits = "".join(f'<div><dt>{icon(symbol)}{feature}</dt><dd>{values[i]}</dd></div>' for feature, symbol, values in rows)
-        action = (f'<a class="plan-action" href="https://portal.bestcourse.com.br/create-school?plan=free">{label}</a>'
-                  if name == "Free" else f'<button type="button" class="plan-action" data-book="Plano {name}" aria-haspopup="dialog">{label}</button>')
+        if name == "Free":
+            href = "https://portal.bestcourse.com.br/create-school?plan=free"
+        else:
+            message = f"Olá, Felipe! Quero saber o valor e como ativar o Plano {name} do BEST."
+            href = f"https://wa.me/5511999324853?text={quote(message)}"
+        action = f'<a class="plan-action" data-plan="{name.lower()}" href="{escape(href)}">{label}</a>'
         cards.append(f'<article class="plan-card"><h3>{name}</h3><p class="plan-audience">{description}</p><p class="plan-price">{price}</p><dl>{limits}</dl>{action}</article>')
     return f"""<section id="planos" class="plan-section" aria-labelledby="planos-title"><div class="shell">
       <h2 id="planos-title">BEST planos</h2><div class="plan-grid">{''.join(cards)}</div>

@@ -79,12 +79,11 @@ setInterest();
 const planUrl = new URL(window.location.href);
 const requestedPlan = planUrl.searchParams.get("plano");
 if (requestedPlan === "pro" || requestedPlan === "school") {
-  const name = requestedPlan === "pro" ? "Plano Pro" : "Plano School";
-  const trigger = document.querySelector(`[data-book="${name}"]`);
-  if (trigger) {
+  const planLink = document.querySelector(`.plan-action[data-plan="${requestedPlan}"]`);
+  if (planLink) {
     planUrl.searchParams.delete("plano");
     history.replaceState(history.state, "", planUrl);
-    trigger.click();
+    window.location.assign(planLink.href);
   }
 }
 window.bestMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
