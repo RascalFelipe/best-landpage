@@ -20,7 +20,7 @@
   compact.addEventListener('change', updateMotion);
 
   function isPaused() {
-    return userPaused || hero.classList.contains('hs-intro-active') || !visible || document.hidden || dialog?.open === true;
+    return userPaused || !visible || document.hidden || dialog?.open === true;
   }
   function updateMotion() {
     hero.classList.toggle('hs-paused', isPaused());
@@ -58,7 +58,6 @@
     updateMotion();
   }).observe(hero);
   document.addEventListener('visibilitychange', updateMotion);
-  hero.addEventListener('best-intro-complete', updateMotion);
 
   if (!opener || !dialog) return;
   const mount = dialog.querySelector('.hs-demo-mount');

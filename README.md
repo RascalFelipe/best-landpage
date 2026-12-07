@@ -1,6 +1,6 @@
 # BEST landing page
 
-The approved Portuguese landing page for BEST, with the typing introduction, animated product cards, interactive system demo, story, loop-to-orbit feature explorer, and planned updates.
+The approved Portuguese landing page for BEST, with the product gallery, interactive system demo, story, loop-to-orbit feature explorer, and planned updates.
 
 ## Hosting
 
@@ -51,7 +51,7 @@ Follow BEST-System's own `AGENTS.md` and `docs/verification.md` when changing or
 
 1. Regenerate the HTML and check `git diff --check`.
 2. Open the page at desktop and mobile widths; verify that there is no horizontal page overflow.
-3. Watch the introduction. “Várias plataformas.”, “Professor enrolado.”, and “Os sinais surgem.” type on separate lines. The fourth line pauses at “Alunos satisf”, erases “satisf”, and types “frustrados.” after “Alunos ”. The fifth line pauses at “Mais um aluno entr”, blinks the cursor, erases “entr”, and types “desistiu.”. All five lines clear, “Não perca mais tempo” and “Nem alunos.” type, and only then do the icons blend once into BEST. Also check Skip and reduced motion.
+3. On first load, verify that the headline and product gallery are visible immediately and that the hero button opens the plans section. Check the desktop gallery pause control and reduced motion.
 4. Open the interactive demo, change portals, register the sample class, and inspect the result in the student portal. Close the modal with its button and Escape.
 5. Drag the savings slider in both directions, reverse mid-count, and check the one-month (10 h, R$ 60) and six-month (60 h, R$ 360) totals. Reduced motion should update immediately. Check navigation, orbit feature modals, roadmap dragging, the contact modal, and the back-to-top control. Check browser errors and missing assets.
 6. After updating `main`, verify the existing GitHub Pages deployment and the custom domain.

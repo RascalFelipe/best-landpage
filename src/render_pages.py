@@ -210,7 +210,7 @@ for key, (label, _, _, _, description) in PAGES.items():
         savings = (ROOT / "pages" / "economia.html").read_text()
         page = page.replace(hero_demo(), hero_showcase() + "\n" + savings)
         page = page.replace('</head>', f'<link rel="stylesheet" href="{versioned_asset("savings.css")}"><script src="{versioned_asset("savings.js")}" defer></script></head>')
-        page = page.replace('</head>', f'<link rel="stylesheet" href="{versioned_asset("hero-showcase.css")}"><script src="{versioned_asset("hero-opening.js")}" defer></script><script src="{versioned_asset("hero-showcase.js")}" defer></script></head>')
+        page = page.replace('</head>', f'<link rel="stylesheet" href="{versioned_asset("hero-showcase.css")}"><script src="{versioned_asset("hero-showcase.js")}" defer></script></head>')
         for script in ("hero-features", "hero-demo", "demo-topic"):
             page = page.replace(f'<script src="{versioned_asset(script + ".js")}" defer></script>', '')
             page = page.replace(f'<script src="/assets/{script}.js" defer></script>', '')
