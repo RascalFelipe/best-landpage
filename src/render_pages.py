@@ -62,7 +62,10 @@ def pricing():
         ("School", "Para escolas que coordenam professores, turmas e contratos.", "Sob consulta", "Consultar School no WhatsApp"),
     ]
     cards = []
+    plan_links = []
     for i, (name, description, price, label) in enumerate(plans):
+        card_id = f"plano-{name.lower()}"
+        plan_links.append(f'<a href="#{card_id}">{name}</a>')
         limits = "".join(f'<div><dt>{icon(symbol)}{feature}</dt><dd>{values[i]}</dd></div>' for feature, symbol, values in rows)
         if name == "Free":
             href = "https://portal.bestcourse.com.br/create-school?plan=free"
@@ -70,9 +73,11 @@ def pricing():
             message = f"Olá, Felipe! Quero saber o valor e como ativar o Plano {name} do BEST."
             href = f"https://wa.me/5511999324853?text={quote(message)}"
         action = f'<a class="plan-action" data-plan="{name.lower()}" href="{escape(href)}">{label}</a>'
-        cards.append(f'<article class="plan-card"><h3>{name}</h3><p class="plan-audience">{description}</p><p class="plan-price">{price}</p><dl>{limits}</dl>{action}</article>')
+        cards.append(f'<article class="plan-card" id="{card_id}" tabindex="-1" aria-labelledby="{card_id}-title"><h3 id="{card_id}-title">{name}</h3><p class="plan-audience">{description}</p><p class="plan-price">{price}</p><dl>{limits}</dl>{action}</article>')
     return f"""<section id="planos" class="plan-section" aria-labelledby="planos-title"><div class="shell">
-      <h2 id="planos-title">BEST planos</h2><div class="plan-grid">{''.join(cards)}</div>
+      <h2 id="planos-title">BEST planos</h2>
+      <nav class="plan-jumps" aria-label="Ir para um plano">{''.join(plan_links)}</nav>
+      <div class="plan-grid">{''.join(cards)}</div>
     </div></section>"""
 
 
