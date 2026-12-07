@@ -48,32 +48,46 @@ def icon(name):
 
 
 def pricing():
-    rows = [
-        ("Alunos", "book", ("Até 4", "Mais de 4", "Por turma ou professor")),
-        ("Track Forge", "grid", ("1 trilha em lista", "Todos os layouts", "Todos os layouts")),
-        ("Pacotes de exercícios", "aperture", ("Até 5", "Mais de 5", "Biblioteca da escola")),
-        ("Distintivos", "check", ("Até 3 criações", "Mais de 3 criações", "Criação pela equipe")),
-        ("Relatórios mensais", "calendar", ("Manuais", "Com opção de IA", "Com opção de IA")),
-        ("Contratos", "book", ("2 modelos BEST fixos", "Personalizáveis", "Personalizáveis")),
-    ]
     plans = [
-        ("Free", "Para quem ensina por conta própria e atende até quatro alunos.", "R$ 0", "Começar no Free"),
-        ("Pro", "Para professores solo que precisam de mais espaço para criar e ensinar.", "Sob consulta", "Consultar Pro no WhatsApp"),
-        ("School", "Para escolas que coordenam professores, turmas e contratos.", "Sob consulta", "Consultar School no WhatsApp"),
+        ("free", "Free", "Para começar a organizar suas aulas particulares.", "R$ 0", [
+            ("book", "Atenda até 4 alunos ativos."),
+            ("grid", "Seu aluno tem um portal próprio para consultar as próximas aulas, a frequência e os feedbacks."),
+            ("calendar", "Organize sua agenda e registre a presença dos alunos."),
+            ("grid", "Monte uma lista de aulas na ordem em que o aluno vai estudar."),
+            ("check", "Escreva um relatório mensal para cada aluno."),
+            ("book", "Use até 2 modelos de contrato da BEST para seus alunos."),
+        ]),
+        ("pro", "Professor Solo", "Para quem dá aulas por conta própria e quer ampliar sua carteira de alunos.", "Sob consulta", [
+            ("book", "Sem limite de alunos ativos."),
+            ("check", "Acompanhe mensalidades, registre pagamentos e veja quem está com parcelas em atraso."),
+            ("calendar", "Organize aulas individuais e em turma na sua agenda."),
+            ("grid", "Organize as aulas em listas, sequências ou mapas visuais."),
+            ("check", "Use IA para preparar o rascunho do relatório mensal e revise o texto."),
+            ("book", "Personalize os contratos que você envia aos alunos."),
+        ]),
+        ("school", "Escola", "Para quem coordena vários professores e suas turmas.", "Sob consulta", [
+            ("book", "Convide professores para a escola, cada um com seu próprio acesso."),
+            ("calendar", "Veja em uma única agenda quais professores estão livres para receber um novo aluno."),
+            ("grid", "Publique sequências de aulas e mapas de estudo da escola."),
+            ("check", "Acompanhe os alunos por professor e organize as turmas."),
+            ("book", "Emita contratos para alunos e professores."),
+        ]),
     ]
     cards = []
     plan_links = []
-    for i, (name, description, price, label) in enumerate(plans):
-        card_id = f"plano-{name.lower()}"
+    for key, name, description, price, benefits in plans:
+        card_id = f"plano-{key}"
         plan_links.append(f'<a href="#{card_id}">{name}</a>')
-        limits = "".join(f'<div><dt>{icon(symbol)}{feature}</dt><dd>{values[i]}</dd></div>' for feature, symbol, values in rows)
-        if name == "Free":
+        features = "".join(f'<li>{icon(symbol)}<span>{benefit}</span></li>' for symbol, benefit in benefits)
+        if key == "free":
+            label = "Começar no Free"
             href = "https://portal.bestcourse.com.br/create-school?plan=free"
         else:
+            label = f"Consultar {name} no WhatsApp"
             message = f"Olá, Felipe! Quero saber o valor e como ativar o Plano {name} do BEST."
             href = f"https://wa.me/5511999324853?text={quote(message)}"
-        action = f'<a class="plan-action" data-plan="{name.lower()}" href="{escape(href)}">{label}</a>'
-        cards.append(f'<article class="plan-card" id="{card_id}" tabindex="-1" aria-labelledby="{card_id}-title"><h3 id="{card_id}-title">{name}</h3><p class="plan-audience">{description}</p><p class="plan-price">{price}</p><dl>{limits}</dl>{action}</article>')
+        action = f'<a class="plan-action" data-plan="{key}" href="{escape(href)}">{label}</a>'
+        cards.append(f'<article class="plan-card" id="{card_id}" tabindex="-1" aria-labelledby="{card_id}-title"><h3 id="{card_id}-title">{name}</h3><p class="plan-audience">{description}</p><p class="plan-price">{price}</p><ul class="plan-benefits">{features}</ul>{action}</article>')
     return f"""<section id="planos" class="plan-section" aria-labelledby="planos-title"><div class="shell">
       <h2 id="planos-title">BEST planos</h2>
       <nav class="plan-jumps" aria-label="Ir para um plano">{''.join(plan_links)}</nav>
@@ -87,17 +101,26 @@ def brand():
 
 def header(key):
     if key == "circuito":
+        plans_link = '<a href="#planos">Planos</a>'
+        section_links = [
+            '<a href="#aula">O sistema</a>',
+            '<a href="#historia-da-best">Nossa história</a>',
+            '<a href="#recursos" data-explore>Recursos</a>',
+            plans_link,
+            '<a href="#roadmap-title">Próximas atualizações</a>',
+        ]
         return f'''<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="mast mast-chosen"><div class="shell mast-chosen-inner">
   <a class="brand" href="#aula" aria-label="BEST — início"><span class="wordmark">BEST</span></a>
   <nav class="mast-section-links" aria-label="Navegação principal">
-    <a href="#aula">O sistema</a>
-    <a href="#historia-da-best">Nossa história</a>
-    <a href="#recursos" data-explore>Recursos</a>
-    <a href="#planos">Planos</a>
-    <a href="#roadmap-title">Próximas atualizações</a>
+    {''.join(section_links)}
   </nav>
+  <a class="mast-plans" href="#planos">Planos</a>
   <a class="mast-start" href="https://portal.bestcourse.com.br/">Entrar</a>
+  <details class="mast-menu">
+    <summary>Menu</summary>
+    <nav aria-label="Outras seções">{''.join(link for link in section_links if link != plans_link)}</nav>
+  </details>
 </div></header>'''
     name, url, anchor_text, anchor_url, _ = PAGES[key]
     demo = '' if key == "circuito" else '\n    <button class="header-demo" type="button" data-book aria-label="Agendar demonstração"><span class="full-label">Agendar demonstração</span><span class="short-label" aria-hidden="true">Agendar demo</span></button>'
@@ -145,8 +168,8 @@ def dialogs(has_unlock):
   <p class="eyebrow" data-contact-purpose>Demonstração do BEST</p><h2 id="booking-title">O que você quer ver?</h2>
   <p data-contact-detail>Escolha o assunto para combinar um horário com Felipe pelo WhatsApp.</p>
   <fieldset id="interests"><legend>Meu foco</legend>
-    <label><input type="radio" name="interest" value="Plano Pro"> Plano Pro</label>
-    <label><input type="radio" name="interest" value="Plano School"> Plano School</label>
+    <label><input type="radio" name="interest" value="Plano Professor Solo"> Plano Professor Solo</label>
+    <label><input type="radio" name="interest" value="Plano Escola"> Plano Escola</label>
     <label><input type="radio" name="interest" value="preparo das aulas" checked> Preparo das aulas</label>
     <label><input type="radio" name="interest" value="Track Forge"> Track Forge</label>
     <label><input type="radio" name="interest" value="gestão de professores"> Gestão de professores</label>{pillar_interests}

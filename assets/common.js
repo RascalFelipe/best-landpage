@@ -1,5 +1,22 @@
 "use strict";
 
+const mastMenu = document.querySelector(".mast-menu");
+if (mastMenu) {
+  document.addEventListener("click", event => {
+    if (!mastMenu.contains(event.target) || event.target.closest("a")) mastMenu.open = false;
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && mastMenu.open) {
+      mastMenu.open = false;
+      mastMenu.querySelector("summary").focus();
+    }
+  });
+  mastMenu.addEventListener("focusout", event => {
+    if (event.relatedTarget && !mastMenu.contains(event.relatedTarget)) mastMenu.open = false;
+  });
+  window.matchMedia("(max-width: 768px)").addEventListener("change", () => { mastMenu.open = false; });
+}
+
 const booking = document.getElementById("booking");
 const film = document.getElementById("film");
 const video = document.getElementById("prep-film");
@@ -57,7 +74,7 @@ const trainingInterests = {
 };
 function setInterest() {
   const interest = booking.querySelector("input:checked").value;
-  const plan = ["Plano Pro", "Plano School"].includes(interest) ? interest : null;
+  const plan = ["Plano Professor Solo", "Plano Escola"].includes(interest) ? interest : null;
   const copy = plan ? {
     purpose: plan,
     title: `Converse sobre o ${plan}`,
@@ -96,22 +113,57 @@ window.showCapture = function (img, file, alt) {
 };
 
 
+const planJumps = document.querySelector('.plan-jumps');
 const backToTop = document.querySelector('.back-to-top');
-if (backToTop) {
-  let visibilityFrame = 0;
-  const updateBackToTop = () => {
-    visibilityFrame = 0;
+if (planJumps || backToTop) {
+  const plans = Array.from(planJumps?.querySelectorAll('a') || [], link => ({
+    link,
+    card: document.getElementById(link.hash.slice(1))
+  }));
+  const actions = Array.from(document.querySelectorAll('.plan-card .plan-action'));
+  let currentPlan;
+  function updatePlanSelector() {
+    if (!plans.length || !planJumps.getClientRects().length) return;
+    const readingLine = Math.max(planJumps.offsetHeight + 48, window.innerHeight / 3);
+    let visiblePlan = plans[0];
+    for (const plan of plans) {
+      if (plan.card.getBoundingClientRect().top > readingLine) break;
+      visiblePlan = plan;
+    }
+    if (currentPlan === visiblePlan) return;
+    currentPlan?.link.removeAttribute('aria-current');
+    visiblePlan.link.setAttribute('aria-current', 'location');
+    currentPlan = visiblePlan;
+  }
+  function updateBackToTop() {
+    if (!backToTop) return;
     backToTop.hidden = window.scrollY < Math.max(400, window.innerHeight * .6);
-  };
-  const scheduleVisibility = () => {
-    if (!visibilityFrame) visibilityFrame = requestAnimationFrame(updateBackToTop);
-  };
-  window.addEventListener('scroll', scheduleVisibility, { passive: true });
-  window.addEventListener('resize', scheduleVisibility);
-  window.addEventListener('pageshow', updateBackToTop);
+    if (backToTop.hidden) return;
+    const button = backToTop.getBoundingClientRect();
+    const overlaps = actions.some(action => {
+      const rect = action.getBoundingClientRect();
+      return rect.left < button.right && rect.right > button.left &&
+        rect.top < button.bottom && rect.bottom > button.top;
+    });
+    backToTop.classList.toggle('overlaps-plan-action', overlaps);
+  }
+  let frame = 0;
+  function updateNavigation() {
+    frame = 0;
+    updatePlanSelector();
+    updateBackToTop();
+  }
+  function scheduleUpdate() {
+    if (!frame) frame = requestAnimationFrame(updateNavigation);
+  }
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate);
+  window.addEventListener('pageshow', scheduleUpdate);
+  updateNavigation();
+}
+if (backToTop) {
   backToTop.addEventListener('click', () => {
     document.querySelector('.mast .brand')?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: window.bestMotion.matches ? 'instant' : 'smooth' });
   });
-  updateBackToTop();
 }
