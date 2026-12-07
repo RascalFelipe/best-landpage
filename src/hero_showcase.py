@@ -26,32 +26,46 @@ def product_card(kind, identity):
     return f'<article class="hs-card hs-{kind}" data-moment="{kind}"><header>{icon("award" if kind == "awards" else "track" if kind == "tracks" else "pulse")}<span>{title}</span><span class="hs-card-brand">BEST</span></header><div class="hs-card-body">{content}</div></article>'
 
 
-def screenshot_card(kind, title, asset, priority):
-    size = 'hs-feature' if priority else 'hs-support'
+def screenshot_card(kind, title, asset):
     dimensions = {'agenda-professor-20261129.jpg': (1440, 936), 'track-forge-canvas': (1000, 528), 'alerta-saude': (1050, 582), 'feedback-turma': (1968, 1230), 'revisao-flashcards': (1732, 1083), 'equipes': (939, 931), 'plano-aluno': (1287, 848)}
     width, height = dimensions[asset]
     filename = asset if '.' in asset else asset + '.webp'
-    return f'<article class="hs-card hs-shot {size} hs-{kind}" data-moment="{kind}"><header><span>{title}</span><span class="hs-card-brand">BEST</span></header><img src="/assets/media/{filename}" alt="{title} no sistema BEST" width="{width}" height="{height}" decoding="async" draggable="false"></article>'
+    return f'<article class="hs-card hs-shot hs-{kind}" data-moment="{kind}"><header><span>{title}</span><span class="hs-card-brand">BEST</span></header><img src="/assets/media/{filename}" alt="{title} no sistema BEST" width="{width}" height="{height}" decoding="async" draggable="false"></article>'
+
+
+def gallery_columns():
+    shots = {
+        'calendar': ('Calendário', 'agenda-professor-20261129.jpg'),
+        'forge': ('Track Forge', 'track-forge-canvas'),
+        'followup': ('Acompanhamento', 'alerta-saude'),
+        'feedback': ('Feedback de aula', 'feedback-turma'),
+        'notebook': ('Revisão e flashcards', 'revisao-flashcards'),
+        'groups': ('Alunos e turmas', 'equipes'),
+        'plan': ('Plano de ação', 'plano-aluno'),
+    }
+    columns = (
+        ('calendar', 'forge', 'feedback', 'groups'),
+        ('plan', 'groups', 'notebook', 'calendar'),
+        ('awards', 'followup', 'plan', 'notebook'),
+    )
+    markup = []
+    for column, kinds in enumerate(columns):
+        # The middle column fills the space above and below the headline.
+        decorative = ' aria-hidden="true"' if column == 1 else ''
+        sequences = []
+        for repeat in range(2):
+            tiles = [
+                product_card(kind, f'hs-wall-award-{repeat}') if kind == 'awards'
+                else screenshot_card(kind, *shots[kind])
+                for kind in kinds
+            ]
+            hidden = ' aria-hidden="true"' if repeat else ''
+            sequences.append(f'<div class="hs-sequence"{hidden}>{"".join(tiles)}</div>')
+        markup.append(f'<div class="hs-column"{decorative}><div class="hs-track">{"".join(sequences)}</div></div>')
+    return ''.join(markup)
 
 
 def hero_showcase():
-    # Unequal widths, offsets and angles form one scattered canvas, not columns.
-    cards = [
-        # Actual calendar components from BEST-System dev e2f3027, with example data.
-        ('calendar', 'Calendário', 'agenda-professor-20261129.jpg', True, -3, 4, -5, 540),
-        ('awards', 'Conquistas', '', True, 77, 19, 5, 400),
-        ('forge', 'Track Forge', 'track-forge-canvas', True, 5, 67, -4, 560),
-        ('followup', 'Acompanhamento', 'alerta-saude', True, 68, 72, 4, 490),
-        ('feedback', 'Feedback de aula', 'feedback-turma', False, 44, -1, 6, 235),
-        ('notebook', 'Revisão e flashcards', 'revisao-flashcards', False, -7, 53, 5, 245),
-        ('groups', 'Alunos e turmas', 'equipes', False, 93, 60, -6, 240),
-        ('plan', 'Plano de ação', 'plano-aluno', False, 44, 99, -3, 250),
-    ]
-    previews = []
-    for kind, title, asset, priority, x, y, angle, width in cards:
-        content = product_card('awards', 'hs-feature-award') if kind == 'awards' else screenshot_card(kind, title, asset, priority)
-        previews.append(f'<div class="hs-float" data-x="{x}" data-y="{y}" style="--x:{x}%;--y:{y}%;--angle:{angle}deg;--card-width:{width}px;--relative-width:{width / 17.8:.2f}vw">{content}</div>')
-    gallery = ''.join(previews)
     description = HERO_SUBTITLE.replace('ensinar.', '<strong class="hs-teach">ensinar</strong>.')
     return f'''{symbols()}<section class="feature-hero hs-hero" id="aula" aria-labelledby="circuito-title">
     <div class="hs-opening" hidden aria-label="Introdução BEST"><div class="hs-opening-halo"></div>
@@ -66,8 +80,11 @@ def hero_showcase():
     </div>
     <div class="hs-copy"><h1 id="circuito-title">Hoje você é <span class="hs-role-teacher">professor</span>,<br><span class="hs-role-admin">secretaria</span> e <span class="hs-role-admin">financeiro</span><br><em>ao mesmo tempo!</em></h1>
     <p>{description}</p><div class="hs-ctas"><a class="hs-plan-link" href="#planos">Quero usar o sistema</a><!-- <button type="button" class="hs-try" data-open-demo aria-haspopup="dialog">Experimentar o sistema</button> --></div></div>
-    <div class="hs-gallery" aria-label="O BEST em ação">
-      {gallery}
+    <div class="hs-gallery" role="region" aria-label="O BEST em ação">
+      <div class="hs-wall">{gallery_columns()}</div>
+      <button class="hs-motion" type="button" aria-label="Pausar movimento da galeria" title="Pausar movimento da galeria" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="hs-pause-icon" d="M9 6v12m6-12v12"/><path class="hs-play-icon" d="m8 5 10 7-10 7z"/></svg>
+      </button>
     </div>
     </section><dialog class="hs-demo-dialog" aria-labelledby="hs-demo-title">
     <header class="hs-demo-header"><div><h2 id="hs-demo-title">Experimente o BEST</h2><p>Explore os recursos com dados de exemplo.</p></div><button type="button" data-close-demo aria-label="Fechar demonstração">Fechar</button></header>
