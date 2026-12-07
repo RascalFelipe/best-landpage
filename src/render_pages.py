@@ -68,6 +68,7 @@ def pricing():
         ("school", "Escola", "Para quem coordena vários professores e suas turmas.", "Sob consulta", [
             ("book", "Convide professores para a escola, cada um com seu próprio acesso."),
             ("calendar", "Veja em uma única agenda quais professores estão livres para receber um novo aluno."),
+            ("calendar", "Defina prazos e limites de remarcação para toda a escola."),
             ("grid", "Publique sequências de aulas e mapas de estudo da escola."),
             ("check", "Acompanhe os alunos por professor e organize as turmas."),
             ("book", "Emita contratos para alunos e professores."),
